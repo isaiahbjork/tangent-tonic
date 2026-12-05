@@ -1,0 +1,1670 @@
+{
+  "data": {
+    "products": {
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/Product/8100",
+            "handle": "blood-orange-yuzu",
+            "title": "Blood Orange Yuzu",
+            "productType": "Sparkling tonic",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "tonic",
+              "adaptogen",
+              "vegan",
+              "non-gmo",
+              "juicy",
+              "bestseller"
+            ],
+            "description": "Sharp blood orange up front, a floral yuzu finish, and a dry, bitter edge from gentian. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.",
+            "descriptionHtml": "<p>Sharp blood orange up front, a floral yuzu finish, and a dry, bitter edge from gentian. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "6-pack",
+                  "12-pack",
+                  "24-pack"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "19.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "68.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": {
+              "url": "img/pack-blood-orange-yuzu.webp",
+              "altText": "A can of Tangent Tonic Blood Orange Yuzu",
+              "width": 800,
+              "height": 993
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4401",
+                    "sku": "TT-BOY-6",
+                    "title": "6-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "19.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.17",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "6-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4402",
+                    "sku": "TT-BOY-12",
+                    "title": "12-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "36.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "12-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4403",
+                    "sku": "TT-BOY-24",
+                    "title": "24-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "68.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "2.83",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "24-pack"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": [
+                {
+                  "node": {
+                    "name": "Subscribe & save",
+                    "options": [
+                      {
+                        "name": "Delivery every",
+                        "values": [
+                          "Every 2 weeks",
+                          "Every 4 weeks",
+                          "Every 6 weeks"
+                        ]
+                      }
+                    ],
+                    "sellingPlans": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1001",
+                            "name": "Every 2 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1002",
+                            "name": "Every 4 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1003",
+                            "name": "Every 6 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "metafields": [
+              {
+                "namespace": "tangent",
+                "key": "base",
+                "type": "color",
+                "value": "#FF6A3D"
+              },
+              {
+                "namespace": "tangent",
+                "key": "deep",
+                "type": "color",
+                "value": "#7A1E12"
+              },
+              {
+                "namespace": "tangent",
+                "key": "pop",
+                "type": "color",
+                "value": "#FFD23F"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_surface",
+                "type": "color",
+                "value": "#161210"
+              },
+              {
+                "namespace": "tangent",
+                "key": "display",
+                "type": "color",
+                "value": "#161210"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tint",
+                "type": "color",
+                "value": "#FFE9C2"
+              },
+              {
+                "namespace": "tangent",
+                "key": "button",
+                "type": "color",
+                "value": "#7A1E12"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_button",
+                "type": "color",
+                "value": "#FFF8EC"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit",
+                "type": "color",
+                "value": "#E2431F"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit_2",
+                "type": "color",
+                "value": "#FFC531"
+              },
+              {
+                "namespace": "tangent",
+                "key": "label_lines",
+                "type": "list.single_line_text_field",
+                "value": "[\"BLOOD\",\"ORANGE\",\"YUZU\"]"
+              },
+              {
+                "namespace": "tangent",
+                "key": "botanicals",
+                "type": "single_line_text_field",
+                "value": "slice,yuzu"
+              },
+              {
+                "namespace": "tangent",
+                "key": "short_name",
+                "type": "single_line_text_field",
+                "value": "Blood Orange"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tasting_notes",
+                "type": "multi_line_text_field",
+                "value": "Sharp blood orange up front, a floral yuzu finish, and a dry, bitter edge from gentian."
+              }
+            ],
+            "reviews": {
+              "rating": 4.8,
+              "count": 712
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8101",
+            "handle": "grapefruit-rosemary",
+            "title": "Grapefruit Rosemary",
+            "productType": "Sparkling tonic",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "tonic",
+              "adaptogen",
+              "vegan",
+              "non-gmo",
+              "tart"
+            ],
+            "description": "Pink grapefruit pith, a resinous rosemary lift, and a long, clean bitterness. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.",
+            "descriptionHtml": "<p>Pink grapefruit pith, a resinous rosemary lift, and a long, clean bitterness. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "6-pack",
+                  "12-pack",
+                  "24-pack"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "19.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "68.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": {
+              "url": "img/pack-grapefruit-rosemary.webp",
+              "altText": "A can of Tangent Tonic Grapefruit Rosemary",
+              "width": 800,
+              "height": 993
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4404",
+                    "sku": "TT-GR-6",
+                    "title": "6-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "19.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.17",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "6-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4405",
+                    "sku": "TT-GR-12",
+                    "title": "12-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "36.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "12-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4406",
+                    "sku": "TT-GR-24",
+                    "title": "24-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "68.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "2.83",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "24-pack"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": [
+                {
+                  "node": {
+                    "name": "Subscribe & save",
+                    "options": [
+                      {
+                        "name": "Delivery every",
+                        "values": [
+                          "Every 2 weeks",
+                          "Every 4 weeks",
+                          "Every 6 weeks"
+                        ]
+                      }
+                    ],
+                    "sellingPlans": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1001",
+                            "name": "Every 2 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1002",
+                            "name": "Every 4 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1003",
+                            "name": "Every 6 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "metafields": [
+              {
+                "namespace": "tangent",
+                "key": "base",
+                "type": "color",
+                "value": "#FF8FA3"
+              },
+              {
+                "namespace": "tangent",
+                "key": "deep",
+                "type": "color",
+                "value": "#2F4A2A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "pop",
+                "type": "color",
+                "value": "#FFE3E8"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_surface",
+                "type": "color",
+                "value": "#161210"
+              },
+              {
+                "namespace": "tangent",
+                "key": "display",
+                "type": "color",
+                "value": "#2F4A2A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tint",
+                "type": "color",
+                "value": "#FFE3E8"
+              },
+              {
+                "namespace": "tangent",
+                "key": "button",
+                "type": "color",
+                "value": "#2F4A2A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_button",
+                "type": "color",
+                "value": "#FFE3E8"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit",
+                "type": "color",
+                "value": "#F25C78"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit_2",
+                "type": "color",
+                "value": "#5E7F4E"
+              },
+              {
+                "namespace": "tangent",
+                "key": "label_lines",
+                "type": "list.single_line_text_field",
+                "value": "[\"GRAPE\",\"FRUIT\",\"ROSEMARY\"]"
+              },
+              {
+                "namespace": "tangent",
+                "key": "botanicals",
+                "type": "single_line_text_field",
+                "value": "slice,rosemary"
+              },
+              {
+                "namespace": "tangent",
+                "key": "short_name",
+                "type": "single_line_text_field",
+                "value": "Grapefruit"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tasting_notes",
+                "type": "multi_line_text_field",
+                "value": "Pink grapefruit pith, a resinous rosemary lift, and a long, clean bitterness."
+              }
+            ],
+            "reviews": {
+              "rating": 4.7,
+              "count": 488
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8102",
+            "handle": "lime-ginger",
+            "title": "Lime Ginger",
+            "productType": "Sparkling tonic",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "tonic",
+              "adaptogen",
+              "vegan",
+              "non-gmo",
+              "zesty"
+            ],
+            "description": "Persian lime zest, real ginger heat that builds, and a squeeze of bitterness to close. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.",
+            "descriptionHtml": "<p>Persian lime zest, real ginger heat that builds, and a squeeze of bitterness to close. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "6-pack",
+                  "12-pack",
+                  "24-pack"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "19.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "68.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": {
+              "url": "img/pack-lime-ginger.webp",
+              "altText": "A can of Tangent Tonic Lime Ginger",
+              "width": 800,
+              "height": 993
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4407",
+                    "sku": "TT-LG-6",
+                    "title": "6-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 9,
+                    "price": {
+                      "amount": "19.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.17",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "6-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4408",
+                    "sku": "TT-LG-12",
+                    "title": "12-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "36.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "12-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4409",
+                    "sku": "TT-LG-24",
+                    "title": "24-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "68.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "2.83",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "24-pack"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": [
+                {
+                  "node": {
+                    "name": "Subscribe & save",
+                    "options": [
+                      {
+                        "name": "Delivery every",
+                        "values": [
+                          "Every 2 weeks",
+                          "Every 4 weeks",
+                          "Every 6 weeks"
+                        ]
+                      }
+                    ],
+                    "sellingPlans": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1001",
+                            "name": "Every 2 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1002",
+                            "name": "Every 4 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1003",
+                            "name": "Every 6 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "metafields": [
+              {
+                "namespace": "tangent",
+                "key": "base",
+                "type": "color",
+                "value": "#B7E34B"
+              },
+              {
+                "namespace": "tangent",
+                "key": "deep",
+                "type": "color",
+                "value": "#1E3A1A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "pop",
+                "type": "color",
+                "value": "#F4FFD9"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_surface",
+                "type": "color",
+                "value": "#161210"
+              },
+              {
+                "namespace": "tangent",
+                "key": "display",
+                "type": "color",
+                "value": "#1E3A1A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tint",
+                "type": "color",
+                "value": "#F1FCD2"
+              },
+              {
+                "namespace": "tangent",
+                "key": "button",
+                "type": "color",
+                "value": "#1E3A1A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_button",
+                "type": "color",
+                "value": "#F4FFD9"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit",
+                "type": "color",
+                "value": "#7CBF2A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit_2",
+                "type": "color",
+                "value": "#D9A55B"
+              },
+              {
+                "namespace": "tangent",
+                "key": "label_lines",
+                "type": "list.single_line_text_field",
+                "value": "[\"LIME\",\"GINGER\"]"
+              },
+              {
+                "namespace": "tangent",
+                "key": "botanicals",
+                "type": "single_line_text_field",
+                "value": "slice,ginger"
+              },
+              {
+                "namespace": "tangent",
+                "key": "short_name",
+                "type": "single_line_text_field",
+                "value": "Lime Ginger"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tasting_notes",
+                "type": "multi_line_text_field",
+                "value": "Persian lime zest, real ginger heat that builds, and a squeeze of bitterness to close."
+              }
+            ],
+            "reviews": {
+              "rating": 4.6,
+              "count": 531
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8103",
+            "handle": "cherry-cola-bitters",
+            "title": "Cherry Cola Bitters",
+            "productType": "Sparkling tonic",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "tonic",
+              "adaptogen",
+              "vegan",
+              "non-gmo",
+              "dark fruit",
+              "back-in-stock"
+            ],
+            "description": "Dark Montmorency cherry, a cola spice of star anise and kola nut, and a long bitter finish. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.",
+            "descriptionHtml": "<p>Dark Montmorency cherry, a cola spice of star anise and kola nut, and a long bitter finish. 12 fl oz cans, 25 calories, 3 g sugar, 150 mg ashwagandha and 100 mg L-theanine in each.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "6-pack",
+                  "12-pack",
+                  "24-pack"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "19.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "68.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": {
+              "url": "img/pack-cherry-cola-bitters.webp",
+              "altText": "A can of Tangent Tonic Cherry Cola Bitters",
+              "width": 800,
+              "height": 993
+            },
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4410",
+                    "sku": "TT-CCB-6",
+                    "title": "6-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "19.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.17",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "6-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4411",
+                    "sku": "TT-CCB-12",
+                    "title": "12-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "36.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "12-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4412",
+                    "sku": "TT-CCB-24",
+                    "title": "24-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 7,
+                    "price": {
+                      "amount": "68.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "2.83",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "24-pack"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": [
+                {
+                  "node": {
+                    "name": "Subscribe & save",
+                    "options": [
+                      {
+                        "name": "Delivery every",
+                        "values": [
+                          "Every 2 weeks",
+                          "Every 4 weeks",
+                          "Every 6 weeks"
+                        ]
+                      }
+                    ],
+                    "sellingPlans": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1001",
+                            "name": "Every 2 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1002",
+                            "name": "Every 4 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1003",
+                            "name": "Every 6 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "metafields": [
+              {
+                "namespace": "tangent",
+                "key": "base",
+                "type": "color",
+                "value": "#8E1B2E"
+              },
+              {
+                "namespace": "tangent",
+                "key": "deep",
+                "type": "color",
+                "value": "#1A0B0E"
+              },
+              {
+                "namespace": "tangent",
+                "key": "pop",
+                "type": "color",
+                "value": "#F2C6A0"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_surface",
+                "type": "color",
+                "value": "#FFF8EC"
+              },
+              {
+                "namespace": "tangent",
+                "key": "display",
+                "type": "color",
+                "value": "#F2C6A0"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tint",
+                "type": "color",
+                "value": "#F8E1CC"
+              },
+              {
+                "namespace": "tangent",
+                "key": "button",
+                "type": "color",
+                "value": "#1A0B0E"
+              },
+              {
+                "namespace": "tangent",
+                "key": "on_button",
+                "type": "color",
+                "value": "#F2C6A0"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit",
+                "type": "color",
+                "value": "#A3122A"
+              },
+              {
+                "namespace": "tangent",
+                "key": "fruit_2",
+                "type": "color",
+                "value": "#5A3420"
+              },
+              {
+                "namespace": "tangent",
+                "key": "label_lines",
+                "type": "list.single_line_text_field",
+                "value": "[\"CHERRY\",\"COLA\",\"BITTERS\"]"
+              },
+              {
+                "namespace": "tangent",
+                "key": "botanicals",
+                "type": "single_line_text_field",
+                "value": "cherries,anise"
+              },
+              {
+                "namespace": "tangent",
+                "key": "short_name",
+                "type": "single_line_text_field",
+                "value": "Cherry Cola"
+              },
+              {
+                "namespace": "tangent",
+                "key": "tasting_notes",
+                "type": "multi_line_text_field",
+                "value": "Dark Montmorency cherry, a cola spice of star anise and kola nut, and a long bitter finish."
+              }
+            ],
+            "reviews": {
+              "rating": 4.7,
+              "count": 409
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8110",
+            "handle": "variety",
+            "title": "Variety pack",
+            "productType": "Sparkling tonic",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "tonic",
+              "variety",
+              "bestseller"
+            ],
+            "description": "Three cans of every flavour. The easiest way to find your favourite before you subscribe.",
+            "descriptionHtml": "<p>Three cans of every flavour. The easiest way to find your favourite before you subscribe.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "12-pack",
+                  "24-pack"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "36.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "68.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": null,
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4414",
+                    "sku": "TT-VP-12",
+                    "title": "12-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "36.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "12-pack"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4415",
+                    "sku": "TT-VP-24",
+                    "title": "24-pack",
+                    "availableForSale": true,
+                    "quantityAvailable": 120,
+                    "price": {
+                      "amount": "68.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "2.83",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "24-pack"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": [
+                {
+                  "node": {
+                    "name": "Subscribe & save",
+                    "options": [
+                      {
+                        "name": "Delivery every",
+                        "values": [
+                          "Every 2 weeks",
+                          "Every 4 weeks",
+                          "Every 6 weeks"
+                        ]
+                      }
+                    ],
+                    "sellingPlans": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1001",
+                            "name": "Every 2 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1002",
+                            "name": "Every 4 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1003",
+                            "name": "Every 6 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "metafields": [],
+            "reviews": {
+              "rating": 4.7,
+              "count": 2140
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8120",
+            "handle": "build-a-box",
+            "title": "Build-a-box (12 cans)",
+            "productType": "Bundle",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "bundle",
+              "custom"
+            ],
+            "description": "Pick any 12 cans across the four flavours. Same $3.00 a can as a 12-pack.",
+            "descriptionHtml": "<p>Pick any 12 cans across the four flavours. Same $3.00 a can as a 12-pack.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "12 cans"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "36.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "36.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": null,
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4500",
+                    "sku": "TT-BOX-12",
+                    "title": "12 cans",
+                    "availableForSale": true,
+                    "quantityAvailable": null,
+                    "price": {
+                      "amount": "36.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "12 cans"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": [
+                {
+                  "node": {
+                    "name": "Subscribe & save",
+                    "options": [
+                      {
+                        "name": "Delivery every",
+                        "values": [
+                          "Every 2 weeks",
+                          "Every 4 weeks",
+                          "Every 6 weeks"
+                        ]
+                      }
+                    ],
+                    "sellingPlans": {
+                      "edges": [
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1001",
+                            "name": "Every 2 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1002",
+                            "name": "Every 4 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "node": {
+                            "id": "gid://shopify/SellingPlan/1003",
+                            "name": "Every 6 weeks",
+                            "recurringDeliveries": true,
+                            "priceAdjustments": [
+                              {
+                                "adjustmentValue": {
+                                  "adjustmentPercentage": 15
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "metafields": [],
+            "reviews": {
+              "rating": 4.8,
+              "count": 166
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8130",
+            "handle": "can-glass",
+            "title": "The can glass",
+            "productType": "Accessory",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "accessory",
+              "glassware"
+            ],
+            "description": "16 oz glass shaped like a can, with the tangent mark etched near the base. Dishwasher safe.",
+            "descriptionHtml": "<p>16 oz glass shaped like a can, with the tangent mark etched near the base. Dishwasher safe.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "Single glass"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "14.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "14.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": null,
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4600",
+                    "sku": "TT-GLASS",
+                    "title": "Single glass",
+                    "availableForSale": true,
+                    "quantityAvailable": 38,
+                    "price": {
+                      "amount": "14.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": null,
+                    "unitPriceMeasurement": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "Single glass"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": []
+            },
+            "metafields": [],
+            "reviews": {
+              "rating": 4.9,
+              "count": 94
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8135",
+            "handle": "mystery-box",
+            "title": "The mystery box",
+            "productType": "Reward",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "reward",
+              "gift",
+              "hidden"
+            ],
+            "description": "Comes free with orders of $80 or more and is not sold on its own. A sealed box with a test-batch can that isn’t out yet and one small thing we like this month. It changes monthly.",
+            "descriptionHtml": "<p>Comes free with orders of $80 or more and is not sold on its own. A sealed box with a test-batch can that isn’t out yet and one small thing we like this month. It changes monthly.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "Sealed box"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "0.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "0.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": null,
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4650",
+                    "sku": "TT-MYSTERY",
+                    "title": "Sealed box",
+                    "availableForSale": true,
+                    "quantityAvailable": 140,
+                    "price": {
+                      "amount": "0.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": null,
+                    "unitPriceMeasurement": null,
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "Sealed box"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": []
+            },
+            "metafields": [],
+            "reviews": {
+              "rating": 4.9,
+              "count": 57
+            }
+          }
+        },
+        {
+          "node": {
+            "id": "gid://shopify/Product/8140",
+            "handle": "sampler",
+            "title": "4-can sampler",
+            "productType": "Sparkling tonic",
+            "vendor": "Tangent Tonic",
+            "tags": [
+              "tonic",
+              "sampler",
+              "starter"
+            ],
+            "description": "One can of each flavour, for $14. The low-commitment way to find your favourite. Shipping is free when you add it to any order over $45.",
+            "descriptionHtml": "<p>One can of each flavour, for $14. The low-commitment way to find your favourite. Shipping is free when you add it to any order over $45.</p>",
+            "options": [
+              {
+                "name": "Pack size",
+                "values": [
+                  "4 cans"
+                ]
+              }
+            ],
+            "priceRange": {
+              "minVariantPrice": {
+                "amount": "14.00",
+                "currencyCode": "USD"
+              },
+              "maxVariantPrice": {
+                "amount": "14.00",
+                "currencyCode": "USD"
+              }
+            },
+            "featuredImage": null,
+            "variants": {
+              "edges": [
+                {
+                  "node": {
+                    "id": "gid://shopify/ProductVariant/4700",
+                    "sku": "TT-SAMPLER-4",
+                    "title": "4 cans",
+                    "availableForSale": true,
+                    "quantityAvailable": null,
+                    "price": {
+                      "amount": "14.00",
+                      "currencyCode": "USD"
+                    },
+                    "unitPrice": {
+                      "amount": "3.50",
+                      "currencyCode": "USD"
+                    },
+                    "unitPriceMeasurement": {
+                      "measuredType": "COUNT",
+                      "quantityUnit": "ITEM",
+                      "referenceValue": 1
+                    },
+                    "selectedOptions": [
+                      {
+                        "name": "Pack size",
+                        "value": "4 cans"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sellingPlanGroups": {
+              "edges": []
+            },
+            "metafields": [],
+            "reviews": {
+              "rating": 4.7,
+              "count": 318
+            }
+          }
+        }
+      ]
+    }
+  }
+}
