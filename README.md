@@ -39,7 +39,7 @@ A custom Shopify Online Store 2.0 theme and storefront for a sparkling bitter to
 |---|---|
 | `theme/` | The Shopify theme: `layout/`, `sections/` (25, each with a schema), `snippets/`, JSON `templates/`, `config/`, `locales/`, `assets/` |
 | `storefront/` | The Vite source shared by the theme and the GitHub Pages storefront: `src/three/` (can, labels, pour, liquid shaders), `src/js/`, `src/data/` (flavours and catalog) |
-| `tools/` | Theme assembly, catalog export, posters rendered from the 3D scene, the map generator, Theme Check, the store setup script, and QA scripts for contrast and scroll stability |
+| `tools/` | Theme assembly, catalog export, posters rendered from the 3D scene, the map generator, Theme Check, the store setup script, the pre-launch sample clean-up (`clear_sample_content.py`), and QA scripts for contrast and scroll stability |
 | `products.csv` | The Shopify product import, generated from the same catalog as the storefront |
 | `docs/shopify-store.md` | How the live store is set up: metafields, products, collections, pages, menus, discounts, shipping |
 
@@ -67,6 +67,17 @@ Lighthouse 12.8, mobile, on the live storefront (measured 2026-12-05):
 | Product (2 runs) | 98, 98 | 100 | 100 | 100 | 2.4 s | 20–40 ms | 0 |
 
 The 3D can, the pour and its liquid shaders cost nothing at load: they arrive after the first interaction.
+
+## Before you launch
+
+This store is set up as a showcase, so it ships with sample reviews, ratings, badges and other sample proof, marked illustrative in the footer. One command clears them before a real store opens:
+
+```bash
+python3 tools/clear_sample_content.py                                          # dry run: lists everything it would remove
+python3 tools/clear_sample_content.py --push --store your-shop.myshopify.com   # clean the templates, clear the sample store data, push
+```
+
+It hides the sample review sections (the 4.7 score, the review notes and "In 600+ stores"), blanks the hero's rating line, drops the "600+" count and the sample stockists from the store finder, switches off the product-page Bestseller badge, and with `--store` removes the `bestseller` tag the setup script puts on products. `theme/` is left as it is: the cleaned copy goes to `build/theme-clean/`, and sections are hidden rather than deleted, so the store's own reviews app or real testimonials can take their place in the theme editor.
 
 ## Run locally
 
