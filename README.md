@@ -5,6 +5,7 @@ A custom Shopify Online Store 2.0 theme and storefront for a sparkling bitter to
 ![Switching flavours rolls the can and recolours the page, then the can tips and pours its ingredients and the tonic into the catch can](docs/scroll.gif)
 
 **Live site:** https://isaiahbjork.github.io/tangent-tonic/
+
 **Live Shopify store:** https://tangent-tonic-demo.myshopify.com (password: rtaoye) · test payments: card number 1, any future expiry, any CVC
 
 ## What's inside
@@ -77,3 +78,5 @@ On a store: `shopify theme dev --path theme --store <store>`, or upload the zip.
 ## Credits
 
 The product photos were generated in Google Flow from our own can renders. The ingredient cut-outs and the "4 pm / 9 pm" photos are from Unsplash (Unsplash License). The state outlines come from US Census data via us-atlas. Bricolage Grotesque, DM Sans and Instrument Serif are SIL OFL. See [CREDITS.md](CREDITS.md).
+
+Designed and built by [Isaiah Bjorklund](https://isaiahbjork.com).

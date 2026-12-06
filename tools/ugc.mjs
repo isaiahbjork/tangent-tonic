@@ -1,9 +1,12 @@
 // Renders the six illustrated "social" tiles from _ugc.html to WebP.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 const base = process.argv[2] || 'http://127.0.0.1:4610';
 const out = new URL('../storefront/public/img/', import.meta.url).pathname;
-const tmp = '/private/tmp/claude-501/s/502935494231/scratchpad/tt10/';
+const tmp = mkdtempSync(join(tmpdir(), 'tangent-ugc-')) + '/';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 600, height: 750 } });
 for (let n = 1; n <= 6; n++) {
