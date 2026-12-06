@@ -4,6 +4,10 @@ A custom Shopify Online Store 2.0 theme and storefront for a sparkling bitter to
 
 ![Switching flavours rolls the can and recolours the page, then the can tips and pours its ingredients and the tonic into the catch can](docs/scroll.gif)
 
+**Case study (71 s)** · click the frame to play
+
+[![Tangent Tonic case study video, 71 seconds](docs/case-study-poster.jpg)](https://github.com/isaiahbjork/tangent-tonic/blob/main/docs/case-study.mp4)
+
 **Live site:** https://isaiahbjork.github.io/tangent-tonic/
 
 **Live Shopify store:** https://tangent-tonic-demo.myshopify.com (password: rtaoye) · test payments: card number 1, any future expiry, any CVC
