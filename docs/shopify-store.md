@@ -31,7 +31,11 @@ Shopify checkout with the test gateway (`store-checkout.png`). No order was plac
 
 Not set up: subscriptions (need the free Shopify Subscriptions app; the CLI's access can't create selling plans), the
 "Frequently bought together" 10% bundle saving (needs a Bundles app or a discount function), Shop Pay Installments
-and express buttons (need Shopify Payments, which dev stores can't activate), checkout branding.
+and express buttons (need Shopify Payments, which dev stores can't activate).
+
+Checkout branding is set in the admin checkout editor (2026-12-06): the tangent wordmark as the logo (170 px), cream
+#FFF8EC main area and header, tint #FFE9C2 order summary, deep red #7A1E12 buttons, links and header accent,
+Bricolage Grotesque headings and DM Sans body.
 
 Gift tiers are Buy X Get Y on purpose: an "amount off products" discount measures its minimum against the discounted
 product alone, so a $14 glass would never reach $65.
