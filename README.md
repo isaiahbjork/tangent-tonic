@@ -6,7 +6,7 @@ A custom Shopify Online Store 2.0 theme and storefront for a sparkling bitter to
 
 **Case study (71 s)** · click the frame to play
 
-[![Tangent Tonic case study video, 71 seconds](docs/case-study-poster.jpg)](https://github.com/isaiahbjork/tangent-tonic/blob/main/docs/case-study.mp4)
+[![Tangent Tonic case study video, 71 seconds](docs/case-study-poster.jpg)](https://isaiahbjork.github.io/tangent-tonic/case-study.mp4)
 
 **Live site:** https://isaiahbjork.github.io/tangent-tonic/
 
