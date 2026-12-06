@@ -36,7 +36,7 @@
     </div>
     {%- endif -%}
     {%- if section.settings.stores_link != blank -%}
-      <div class="stores-cta" data-reveal><p>{{ section.settings.stores_text | escape }}</p><a class="btn" href="{{ section.settings.stores_link }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{ section.settings.stores_label | escape }}</a></div>
+      <div class="stores-cta" data-reveal{% unless has_reviews %} style="margin-top:0;padding-top:0;border-top:0"{% endunless %}><p>{{ section.settings.stores_text | escape }}</p><a class="btn" href="{{ section.settings.stores_link }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{ section.settings.stores_label | escape }}</a></div>
     {%- endif -%}
   </div>
 </section>
