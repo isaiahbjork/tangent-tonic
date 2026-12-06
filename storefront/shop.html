@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>Shop all flavours | Tangent Tonic</title>
+<link rel="preload" as="image" href="./img/pack-blood-orange-yuzu.webp" imagesrcset="./img/pack-blood-orange-yuzu-sm.webp 400w, ./img/pack-blood-orange-yuzu.webp 800w" imagesizes="(max-width: 480px) 90vw, (max-width: 1100px) 45vw, 300px" fetchpriority="high">
+<link rel="preload" href="./fonts/bricolage-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/dm-sans-wght.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Four bitter sparkling tonics, a variety pack, build-a-box and the can glass. From $2.83 a can.">
+</head>
+<body data-page="shop">
+<!-- @include header -->
+<main id="main">
+  <section class="page-hero shop-hero"><div class="container shop-hero-grid">
+    <div class="shop-hero-copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li aria-current="page">Shop</li></ol></nav>
+      <h1>Shop the tonic</h1>
+      <p class="lede">Four flavours, one rule: bitter first. Every pack is $3.00 a can or less, and subscribers pay 15% less on every box.</p>
+    </div>
+    <div class="line-up" aria-hidden="true">
+      <div class="line-up-line"></div>
+      <img src="./posters/can-blood-orange-yuzu-480.webp" width="480" height="576" alt="" fetchpriority="low" style="--i:0">
+      <img src="./posters/can-grapefruit-rosemary-480.webp" width="480" height="576" alt="" fetchpriority="low" style="--i:1">
+      <img src="./posters/can-lime-ginger-480.webp" width="480" height="576" alt="" fetchpriority="low" style="--i:2">
+      <img src="./posters/can-cherry-cola-bitters-480.webp" width="480" height="576" alt="" fetchpriority="low" style="--i:3">
+    </div>
+  </div></section>
+  <section class="section shop-grid-sec"><div class="container">
+    <div class="filters" role="group" aria-label="Filter products" data-filters>
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="flavour">Single flavour</button>
+      <button type="button" aria-pressed="false" data-filter="bundle">Packs &amp; bundles</button>
+      <button type="button" aria-pressed="false" data-filter="accessory">Accessories</button>
+      <button type="button" aria-pressed="false" data-filter="gift">Gift cards</button>
+    </div>
+    <h2 class="sr-only">Products</h2>
+    <p class="sr-only" aria-live="polite" data-result-count></p>
+    <ul class="grid-products" data-grid></ul>
+    <div class="empty-state" data-empty hidden>
+      <svg class="art" viewBox="0 0 120 120" width="120" aria-hidden="true"><rect x="14" y="32" width="92" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 52h92M44 32v60" stroke="currentColor" stroke-width="4"/><path d="M44 52c-10-14-24-12-22-4 2 7 14 6 22 4zm0 0c10-14 24-12 22-4-2 7-14 6-22 4z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>
+      <p class="empty-title">Nothing here yet.</p>
+      <p>Gift cards land in the spring. Until then, a variety pack makes a very good present.</p>
+      <a class="btn btn-primary" href="./product.html?f=variety">Shop the variety pack</a>
+    </div>
+  </div></section>
+</main>
+<!-- @include footer -->
+<!-- @include cart -->
+<script type="module" src="./src/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-can",
+      "settings": {
+        "cta_link": "/products/variety",
+        "cta2_link": "/collections/all"
+      },
+      "blocks": {
+        "flavour-1": {
+          "type": "flavour",
+          "settings": {
+            "product": "blood-orange-yuzu"
+          }
+        },
+        "flavour-2": {
+          "type": "flavour",
+          "settings": {
+            "product": "grapefruit-rosemary"
+          }
+        },
+        "flavour-3": {
+          "type": "flavour",
+          "settings": {
+            "product": "lime-ginger"
+          }
+        },
+        "flavour-4": {
+          "type": "flavour",
+          "settings": {
+            "product": "cherry-cola-bitters"
+          }
+        }
+      },
+      "block_order": [
+        "flavour-1",
+        "flavour-2",
+        "flavour-3",
+        "flavour-4"
+      ]
+    },
+    "story": {
+      "type": "ingredients-story",
+      "settings": {
+        "poster_alt": "A small can tipped over a big open can, a stream of tonic and its ingredients arcing across into it: citrus, a bitter root, ashwagandha root, a tea leaf, a burst of bubbles and cane sugar."
+      },
+      "blocks": {
+        "ingredient-1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Real citrus juice",
+            "amount": "4–5% juice",
+            "line": "Pressed with the peel on. Gives the colour and the snap.",
+            "pic": "ing-bo-half.webp"
+          }
+        },
+        "ingredient-2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Botanical bitters",
+            "amount": "bitters",
+            "line": "Gentian, rosemary, ginger or kola nut, depending on the flavour.",
+            "pic": "ing-gentian.webp"
+          }
+        },
+        "ingredient-3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ashwagandha root extract*",
+            "amount": "150 mg",
+            "line": "A root used in Ayurvedic tradition for centuries, standardised so every can carries the same amount.",
+            "pic": "ing-ashwa.webp"
+          }
+        },
+        "ingredient-4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-theanine*",
+            "amount": "100 mg",
+            "line": "An amino acid found naturally in green tea leaves, with none of the caffeine.",
+            "pic": "ing-leaf.webp"
+          }
+        },
+        "ingredient-5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sparkling water",
+            "amount": "3.2 vol CO₂",
+            "line": "Carbonated hard so the bitterness lands crisp.",
+            "pic": "ing-bubbles.webp"
+          }
+        },
+        "ingredient-6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic cane sugar",
+            "amount": "3 g",
+            "line": "Just enough to round the edges. No stevia, no sucralose.",
+            "pic": "ing-sugar.webp"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient-1",
+        "ingredient-2",
+        "ingredient-3",
+        "ingredient-4",
+        "ingredient-5",
+        "ingredient-6"
+      ]
+    },
+    "flavours": {
+      "type": "flavour-wall",
+      "settings": {},
+      "blocks": {
+        "flavour-1": {
+          "type": "flavour",
+          "settings": {
+            "product": "blood-orange-yuzu",
+            "fruit": "ing-bo-half.webp",
+            "fruit_2": "ing-bo-wheel.webp",
+            "notes": "Juicy · Floral · Dry finish"
+          }
+        },
+        "flavour-2": {
+          "type": "flavour",
+          "settings": {
+            "product": "grapefruit-rosemary",
+            "fruit": "ing-gf-half.webp",
+            "fruit_2": "ing-gf-wheel.webp",
+            "notes": "Tart · Herbal · Clean"
+          }
+        },
+        "flavour-3": {
+          "type": "flavour",
+          "settings": {
+            "product": "lime-ginger",
+            "fruit": "ing-lime-wheel.webp",
+            "fruit_2": "ing-lime-wheel.webp",
+            "notes": "Zesty · Warm · Bracing"
+          }
+        },
+        "flavour-4": {
+          "type": "flavour",
+          "settings": {
+            "product": "cherry-cola-bitters",
+            "fruit": "ing-cherries3.webp",
+            "fruit_2": "ing-cherries2.webp",
+            "notes": "Dark fruit · Spiced · Bitter"
+          }
+        }
+      },
+      "block_order": [
+        "flavour-1",
+        "flavour-2",
+        "flavour-3",
+        "flavour-4"
+      ]
+    },
+    "box": {
+      "type": "build-a-box",
+      "settings": {
+        "bundle_product": "build-a-box",
+        "prefill": 8
+      },
+      "blocks": {
+        "flavour-1": {
+          "type": "flavour",
+          "settings": {
+            "product": "blood-orange-yuzu"
+          }
+        },
+        "flavour-2": {
+          "type": "flavour",
+          "settings": {
+            "product": "grapefruit-rosemary"
+          }
+        },
+        "flavour-3": {
+          "type": "flavour",
+          "settings": {
+            "product": "lime-ginger"
+          }
+        },
+        "flavour-4": {
+          "type": "flavour",
+          "settings": {
+            "product": "cherry-cola-bitters"
+          }
+        }
+      },
+      "block_order": [
+        "flavour-1",
+        "flavour-2",
+        "flavour-3",
+        "flavour-4"
+      ]
+    },
+    "reviews": {
+      "type": "reviews-notes",
+      "settings": {
+        "stores_link": "/pages/stores"
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Replaced my 3 pm cold brew with the Grapefruit Rosemary. Tastes like a negroni that went to bed early.",
+            "author": "Priya N.",
+            "meta": "Seattle, WA · subscriber since March"
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Finally a functional drink that isn’t sweet. The Lime Ginger actually has heat.",
+            "author": "Marcus T.",
+            "meta": "Oakland, CA · verified buyer"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "stars": 3,
+            "quote": "Love the flavour but two cans in my first box were dented.",
+            "author": "Dana R.",
+            "meta": "Boise, ID · verified buyer",
+            "reply_author": "Ines, Tangent customer care",
+            "reply": "Sorry Dana. We sent two replacement cans the same day and switched to a thicker divider in October."
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3"
+      ]
+    },
+    "social": {
+      "type": "social-grid",
+      "settings": {},
+      "blocks": {
+        "post-2": {
+          "type": "post",
+          "settings": {
+            "where": "A home bar, Seattle",
+            "asset": "feed-pour.webp",
+            "when": "Thursday, 7 pm"
+          }
+        },
+        "post-1": {
+          "type": "post",
+          "settings": {
+            "where": "The desk",
+            "asset": "feed-desk.webp",
+            "when": "4 pm"
+          }
+        },
+        "post-3": {
+          "type": "post",
+          "settings": {
+            "where": "Bainbridge ferry",
+            "asset": "feed-ferry.webp",
+            "when": "Saturday"
+          }
+        },
+        "post-4": {
+          "type": "post",
+          "settings": {
+            "where": "Walnut table",
+            "asset": "feed-bar.webp",
+            "when": "Friday, 9 pm"
+          }
+        },
+        "post-5": {
+          "type": "post",
+          "settings": {
+            "where": "Laurelhurst Park",
+            "asset": "feed-picnic.webp",
+            "when": "Sunday"
+          }
+        }
+      },
+      "block_order": [
+        "post-2",
+        "post-1",
+        "post-3",
+        "post-4",
+        "post-5"
+      ]
+    },
+    "moments": {
+      "type": "moments",
+      "settings": {},
+      "blocks": {
+        "moment-1": {
+          "type": "moment",
+          "settings": {
+            "time": "4 pm",
+            "line": "The slump. Something cold that isn’t a third coffee.",
+            "asset": "moment-pm4.webp",
+            "alt": "A woman at a laptop by a window in low afternoon light, a coffee cup going cold beside her"
+          }
+        },
+        "moment-2": {
+          "type": "moment",
+          "settings": {
+            "time": "9 pm",
+            "line": "The “one drink” that wasn’t. Bitter enough to feel like one.",
+            "asset": "moment-pm9.webp",
+            "alt": "Friends clinking tall spritz glasses with straws and garnishes under a woven lamp"
+          }
+        }
+      },
+      "block_order": [
+        "moment-1",
+        "moment-2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "flavours",
+    "moments",
+    "box",
+    "reviews",
+    "social"
+  ]
+}

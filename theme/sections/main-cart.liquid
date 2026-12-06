@@ -1,0 +1,37 @@
+<section class="page-hero"><div class="container"><h1>{{ 'cart.title' | t }}</h1></div></section>
+<section class="section"><div class="container" style="max-width: 760px">
+  {%- if cart.item_count == 0 -%}
+    <div class="empty-state"><p class="empty-title">{{ 'cart.empty_title' | t }}</p><a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">{{ 'collections.shop_all' | t }}</a></div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <ul class="cart-lines">
+        {%- for item in cart.items -%}
+          <li class="cart-line">
+            {%- if item.product.metafields.tangent.base != blank -%}
+              <span class="line-swatch line-swatch--can" style="--c: {{ item.product.metafields.tangent.base.value }}"><img src="{{ 'poster-chip-' | append: item.product.handle | append: '.webp' | asset_url }}" width="76" height="138" alt="" loading="lazy" decoding="async"></span>
+            {%- elsif item.image -%}
+              <span class="line-swatch line-swatch--glass">{{ item.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 40, height: 52 }}</span>
+            {%- else -%}
+              <span class="line-swatch" style="--c: #E9CFA6">{% render 'can-icon' %}</span>
+            {%- endif -%}
+            <div class="line-info">
+              <p class="line-title"><a href="{{ item.url }}">{{ item.product.title | escape }}</a></p>
+              <p class="line-detail">{{ item.variant.title }}</p>
+              {%- if item.selling_plan_allocation -%}<p class="line-plan">{{ item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+              <label class="sr-only" for="q-{{ forloop.index }}">{{ 'products.quantity' | t }}</label>
+              <input id="q-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="qty-input">
+            </div>
+            <div class="line-price"><p>{{ item.final_line_price | money }}</p><a class="link-btn" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="field full" style="margin-top:24px"><label for="cart-note-page">{{ 'cart.gift_note' | t }} <span>({{ 'general.optional' | t }})</span></label><textarea id="cart-note-page" name="note" rows="3">{{ cart.note }}</textarea></div>
+      <dl class="cart-totals"><div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.total_price | money }}</dd></div></dl>
+      {% render 'delivery-estimate' %}
+      <div class="hero-ctas" style="margin-top:16px"><button class="btn btn-ghost" type="submit" name="update">{{ 'cart.update' | t }}</button><button class="btn btn-primary" type="submit" name="checkout">{{ 'cart.checkout_guest' | t }}</button></div>
+    </form>
+  {%- endif -%}
+</div></section>
+{% schema %}
+{ "name": "Cart page", "settings": [] }
+{% endschema %}

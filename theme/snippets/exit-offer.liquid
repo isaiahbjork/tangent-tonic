@@ -1,0 +1,35 @@
+{%- comment -%}
+  Exit-intent offer: desktop only (fine pointer, 1024px+), once per visit, on product pages or with a non-empty cart.
+  A native <dialog> (the one real focus trap). Two easy ways in: the cheaper product from settings, or the
+  first-order code for an email (Shopify customer form, tagged so you can segment it).
+{%- endcomment -%}
+{%- assign xp = settings.exit_product -%}
+<dialog class="exit" aria-labelledby="exit-title" data-exit>
+  <button type="button" class="icon-btn exit-x" data-exit-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">{{ 'general.close' | t }}</span></button>
+  <p class="eyebrow">{{ 'exit.eyebrow' | t }}</p>
+  <h2 id="exit-title">{{ 'exit.title' | t }}</h2>
+  <div class="exit-grid">
+    {%- if xp != blank and xp.available -%}
+      {%- assign xp_price = xp.price | money_without_trailing_zeros -%}
+      <section class="exit-card">
+        <h3>{{ xp.title | escape }}</h3>
+        <p>{{ xp.metafields.tangent.short_line.value | default: xp.description | strip_html | truncatewords: 18 }}</p>
+        <form data-quick-add data-label="{{ xp.title | escape }}" data-exit-add>
+          <input type="hidden" name="id" value="{{ xp.selected_or_first_available_variant.id }}">
+          <button type="submit" class="btn btn-primary">{{ 'exit.add' | t: title: xp.title, price: xp_price }}</button>
+        </form>
+      </section>
+    {%- endif -%}
+    <section class="exit-card">
+      <h3>{{ 'exit.code_title' | t: pct: settings.first_order_percent }}</h3>
+      <p>{{ 'exit.code_text' | t }}</p>
+      {%- form 'customer', class: 'exit-form', data-exit-form: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,exit-offer">
+        <label for="exit-email">{{ 'footer.email' | t }}</label>
+        <div class="exit-field"><input id="exit-email" type="email" name="contact[email]" autocomplete="email" required aria-describedby="exit-msg"><button type="submit" class="btn btn-primary">{{ 'exit.code_cta' | t: pct: settings.first_order_percent }}</button></div>
+        <p id="exit-msg" class="exit-msg" aria-live="polite">{% if form.posted_successfully? %}{{ 'footer.thanks' | t }}{% endif %}</p>
+      {%- endform -%}
+    </section>
+  </div>
+  <p class="exit-fine">{{ 'exit.fine' | t }}</p>
+</dialog>

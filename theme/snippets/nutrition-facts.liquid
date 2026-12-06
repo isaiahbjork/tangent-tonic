@@ -1,0 +1,25 @@
+{%- comment -%}
+  FDA-style Nutrition Facts in HTML (accessible, not an image).
+  Values come from the product's nutrition.* metafields with sensible defaults.
+{%- endcomment -%}
+{%- assign n = product.metafields.nutrition -%}
+<section class="nf" aria-label="{{ 'products.nutrition' | t }}">
+  <p class="nf-title">Nutrition Facts</p>
+  <p class="nf-serv">1 serving per container<br><strong>Serving size <span>1 can (355 mL)</span></strong></p>
+  <p class="nf-cal"><span>Calories</span><span>{{ n.calories.value | default: 25 }}</span></p>
+  <table>
+    <caption class="sr-only">Amount per serving and percent daily value</caption>
+    <thead><tr><th scope="col">Amount per serving</th><th scope="col">% Daily Value*</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><strong>Total Fat</strong> 0g</th><td>0%</td></tr>
+      <tr><th scope="row"><strong>Sodium</strong> {{ n.sodium_mg.value | default: 10 }}mg</th><td>0%</td></tr>
+      <tr><th scope="row"><strong>Total Carbohydrate</strong> {{ n.carbs_g.value | default: 6 }}g</th><td>2%</td></tr>
+      <tr class="nf-in"><th scope="row">Total Sugars {{ n.sugar_g.value | default: 3 }}g</th><td></td></tr>
+      <tr class="nf-in2"><th scope="row">Includes {{ n.sugar_g.value | default: 3 }}g Added Sugars</th><td>6%</td></tr>
+      <tr><th scope="row"><strong>Protein</strong> 0g</th><td></td></tr>
+      <tr class="nf-thick"><th scope="row">Ashwagandha root extract</th><td>150mg†</td></tr>
+      <tr><th scope="row">L-theanine</th><td>100mg†</td></tr>
+    </tbody>
+  </table>
+  <p class="nf-foot">* The % Daily Value tells you how much a nutrient in a serving contributes to a daily diet. 2,000 calories a day is used for general nutrition advice. † Daily Value not established.</p>
+</section>

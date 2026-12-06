@@ -1,0 +1,12 @@
+{%- comment -%} In-scale size guide (Baymard: shoppers judge size from images): the rendered can against a phone outline, drawn as a spec sheet. Accepts: handle {%- endcomment -%}
+<svg viewBox="0 0 400 300" role="img" aria-labelledby="scale-t">
+  <title id="scale-t">{{ 'products.size_guide_alt' | t }}</title>
+  <image href="{{ 'poster-can-' | append: handle | append: '-480.webp' | asset_url }}" x="16" y="21" width="207" height="248"/>
+  <rect x="262" y="34" width="104" height="208" rx="18" fill="none" stroke="#161210" stroke-width="1.5"/>
+  <rect x="272" y="44" width="84" height="188" rx="10" fill="none" stroke="#161210" stroke-width="1" opacity=".35"/>
+  <path d="M40 60v182M33 60h14M33 242h14M70 268h99M70 261v14M169 261v14" stroke="#161210" stroke-width="1.5"/>
+  <path d="M262 268h104M262 261v14M366 261v14" stroke="#161210" stroke-width="1" opacity=".4"/>
+  <text x="28" y="151" transform="rotate(-90 28 151)" text-anchor="middle" font-size="14" font-weight="700" fill="#161210">4.83 in · 12.3 cm</text>
+  <text x="120" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#161210">2.6 in · 6.6 cm</text>
+  <text x="314" y="292" text-anchor="middle" font-size="14" font-weight="600" fill="#4A403A">6.1-inch phone</text>
+</svg>

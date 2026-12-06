@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>FAQ, subscriptions and wholesale | Tangent Tonic</title>
+<meta name="description" content="Answers about taste, ingredients, subscriptions (skip or cancel anytime), shipping, returns and wholesale for Tangent Tonic.">
+</head>
+<body data-page="faq">
+<!-- @include header -->
+<main id="main">
+  <section class="page-hero page-hero--slim"><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li aria-current="page">FAQ</li></ol></nav>
+    <h1>Questions, answered plainly</h1>
+    <nav class="jump" aria-label="Jump to a topic"><a href="#taste">Taste</a><a href="#ingredients-faq">Ingredients</a><a href="#subscribe">Subscriptions</a><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#wholesale">Wholesale</a></nav>
+    <p class="lede">Can’t find it here? Email us and a real person in Portland replies within one business day.</p>
+  </div></section>
+  <div class="container faq-layout">
+    <nav class="faq-toc" aria-label="FAQ sections"><a href="#taste">Taste</a><a href="#ingredients-faq">Ingredients</a><a href="#subscribe">Subscriptions</a><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#wholesale">Wholesale</a></nav>
+    <div class="faq-main">
+      <section class="faq-group" id="taste"><h2>Taste</h2>
+        <details><summary>How bitter is it, really?</summary><p>Think a spritz or a grapefruit, not espresso. Bitterness comes from citrus peel and gentian root and is balanced by 3 g of cane sugar. Most people say it takes two or three cans to click. Grapefruit Rosemary is the most bitter; Lime Ginger the least.</p></details>
+        <details><summary>Which flavour should I start with?</summary><p>The variety pack: three cans of each, $36. If you like Aperol, start with Blood Orange Yuzu. If you like ginger beer, Lime Ginger.</p></details>
+        <details><summary>Does it work as a mixer?</summary><p>Yes. Cherry Cola Bitters with bourbon and Grapefruit Rosemary with gin are the two our customers write in about most. Please mix responsibly.</p></details>
+      </section>
+      <section class="faq-group" id="ingredients-faq"><h2>Ingredients</h2>
+        <details><summary>What do ashwagandha and L-theanine do?</summary><p>Ashwagandha is a root used for centuries in Ayurvedic tradition; L-theanine is an amino acid found in tea leaves. Both are widely used in drinks and supplements. We list the exact amounts (150 mg and 100 mg) and don’t make medical claims. These statements have not been evaluated by the FDA.</p></details>
+        <details><summary>Is there caffeine?</summary><p>No. None of the four flavours contain caffeine, including Cherry Cola Bitters.</p></details>
+        <details><summary>Who shouldn’t drink it?</summary><p>Ashwagandha isn’t recommended during pregnancy or breastfeeding, and we suggest checking with your doctor if you take thyroid, sedative or blood-pressure medication. Not intended for children.</p></details>
+      </section>
+      <section class="faq-group" id="subscribe"><h2>Subscriptions</h2>
+        <details open><summary>How does subscribe and save work?</summary><p>You pay 15% less on every order and choose a delivery every 2, 4 or 6 weeks. Change flavours, pack size or date from your account, or reply to any shipping email. No minimum number of orders.</p></details>
+        <details><summary>How do I skip or cancel?</summary><p>One button in your account, any time before the next order is processed (we email you 3 days ahead). No phone call, no “are you sure” maze, no fee.</p></details>
+      </section>
+      <section class="faq-group" id="shipping"><h2>Shipping</h2>
+        <details><summary>When will my order arrive?</summary><p>Orders placed before 2 pm Pacific on weekdays ship the same day from Portland by UPS Ground, which takes 1–5 business days depending on where you are. Your exact estimated date shows in the cart before you pay.</p></details>
+        <details><summary>How much is shipping?</summary><p>Free over $45. Under that, from $5.95. We ship to all 48 contiguous states; Alaska and Hawaii aren’t available yet.</p></details>
+      </section>
+      <section class="faq-group" id="returns"><h2>Returns</h2>
+        <details><summary>What if I don’t like it?</summary><p>If your first order isn’t for you, email us within 30 days and we refund it in full. Keep the cans; give them to a friend who likes bitter things.</p></details>
+        <details><summary>A can arrived dented or leaking.</summary><p>Send a photo by replying to your shipping email and we’ll send replacements the same day.</p></details>
+      </section>
+      <section class="faq-group" id="wholesale"><h2>Wholesale</h2>
+        <p>Grocers, cafés, offices and bars: we deliver directly in Portland and Seattle and through regional distributors elsewhere. Opening orders start at 4 cases.</p>
+        <form class="form" data-wholesale novalidate>
+          <div class="field"><label for="w-name">Your name <span>(required)</span></label><input id="w-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="w-biz">Business name <span>(required)</span></label><input id="w-biz" name="business" required autocomplete="organization"></div>
+          <div class="field"><label for="w-email">Work email <span>(required)</span></label><input id="w-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="w-phone">Phone <span>(optional)</span></label><input id="w-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="w-phone-h"><span class="field-hint" id="w-phone-h">Only if you’d rather we call. We won’t text you.</span></div>
+          <div class="field"><label for="w-type">Type of business <span>(required)</span></label><select id="w-type" name="type" required><option value="">Choose one</option><option>Grocery or co-op</option><option>Café or restaurant</option><option>Bar</option><option>Office</option><option>Other</option></select></div>
+          <div class="field"><label for="w-city">City <span>(required)</span></label><input id="w-city" name="city" required autocomplete="address-level2"></div>
+          <div class="field full"><label for="w-note">Anything else? <span>(optional)</span></label><textarea id="w-note" name="note" rows="4"></textarea></div>
+          <div class="full"><button class="btn btn-primary" type="submit">Send wholesale enquiry</button></div>
+          <p class="form-msg" aria-live="polite" data-form-msg></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+<!-- @include footer -->
+<!-- @include cart -->
+<script type="module" src="./src/js/pages.js"></script>
+</body>
+</html>

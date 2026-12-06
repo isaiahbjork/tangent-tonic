@@ -1,0 +1,5 @@
+{%- comment -%} Renders 5 stars plus an accessible label. Accepts: rating (number), count (number) {%- endcomment -%}
+<span class="stars" aria-hidden="true">
+  {%- for i in (1..5) -%}<svg class="icon"><use href="#i-star"/></svg>{%- endfor -%}
+</span>
+{%- if rating -%}<span class="sr-only">{{ 'products.rating' | t: rating: rating, count: count }}</span>{%- endif -%}

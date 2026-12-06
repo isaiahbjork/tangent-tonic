@@ -1,0 +1,11 @@
+{%- comment -%} One-tap add-on card for "Complete it". Params: p (product) {%- endcomment -%}
+{%- assign v = p.selected_or_first_available_variant -%}
+{%- assign v_price = v.price | money -%}
+<li class="complete-card">
+  <span class="fbt-art" aria-hidden="true">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 140 | image_tag: loading: 'lazy', alt: '', width: 46, height: 66 }}{%- endif -%}</span>
+  <p><strong>{{ p.title | escape }}</strong><span>{{ p.metafields.tangent.short_line.value | default: v.title | escape }}</span></p>
+  <form data-quick-add data-label="{{ p.title | escape }}">
+    <input type="hidden" name="id" value="{{ v.id }}">
+    <button type="submit" class="btn btn-sm"{% unless v.available %} disabled{% endunless %}>{{ 'cart.add_price' | t: price: v_price }}<span class="sr-only">: {{ p.title | escape }}</span></button>
+  </form>
+</li>

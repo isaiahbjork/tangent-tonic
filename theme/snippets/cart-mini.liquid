@@ -1,0 +1,18 @@
+{%- comment -%}
+  One-tap add-on row used in the cart drawer (post-add suggestion, gap fillers).
+  Params: p (product), why (short line, optional)
+{%- endcomment -%}
+{%- assign v = p.selected_or_first_available_variant -%}
+{%- assign v_price = v.price | money -%}
+<li class="mini">
+  {%- if p.metafields.tangent.base != blank -%}
+    <span class="line-swatch line-swatch--can" style="--c: {{ p.metafields.tangent.base.value }}"><img src="{{ 'poster-chip-' | append: p.handle | append: '.webp' | asset_url }}" width="76" height="138" alt="" loading="lazy" decoding="async"></span>
+  {%- else -%}
+    <span class="line-swatch line-swatch--glass">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 40, height: 52 }}{%- endif -%}</span>
+  {%- endif -%}
+  <p><strong>{{ p.title | escape }}</strong><span>{{ why | default: v.title | escape }}</span></p>
+  <form data-quick-add data-label="{{ p.title | escape }}">
+    <input type="hidden" name="id" value="{{ v.id }}">
+    <button type="submit" class="btn btn-sm">{{ 'cart.add_price' | t: price: v_price }}<span class="sr-only">: {{ p.title | escape }}</span></button>
+  </form>
+</li>

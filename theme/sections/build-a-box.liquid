@@ -1,0 +1,43 @@
+{%- comment -%}
+  Build-a-box: a kraft tray seen from above with 12 wells and rendered lids, mini cans with -/+ steppers,
+  and a button that fills as the tray does. Adds the bundle product's variant with a line-item property
+  listing the mix, optionally with the selected selling plan (subscribe and save).
+{%- endcomment -%}
+{%- assign bundle = section.settings.bundle_product -%}
+<section class="section box" aria-labelledby="box-{{ section.id }}">
+  <div class="container box-grid">
+    <div class="box-copy" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="box-{{ section.id }}">{{ section.settings.title }}</h2>
+      <div class="lede">{{ section.settings.text }}</div>
+    </div>
+    <div class="box-ui" data-box
+      data-variant="{{ bundle.selected_or_first_available_variant.id }}"
+      data-price="{{ bundle.selected_or_first_available_variant.price }}"
+      data-plan="{{ bundle.selling_plan_groups.first.selling_plans.first.id }}"
+      data-prefill="{{ section.settings.prefill }}"
+      data-stamp="{{ section.settings.stamp | escape }}">
+      <script type="application/json" data-box-flavours>
+        [{%- for block in section.blocks -%}{%- assign p = block.settings.product -%}{%- if p -%}{"handle": {{ p.handle | json }}, "name": {{ p.title | json }}, "short": {{ p.metafields.tangent.short_name.value | default: p.title | json }}, "base": {{ p.metafields.tangent.base.value | json }}, "deep": {{ p.metafields.tangent.deep.value | json }}, "pop": {{ p.metafields.tangent.pop.value | json }}}{% unless forloop.last %},{% endunless %}{%- endif -%}{%- endfor -%}]
+      </script>
+      <noscript><a class="btn btn-primary" href="{{ bundle.url }}">{{ 'products.build_box' | t }}</a></noscript>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Build-a-box",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Build a box" },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Fill a crate of 12, any mix." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tap a flavour to drop a can in. Tap a lid to take it back out.</p>" },
+    { "type": "text", "id": "stamp", "label": "Text printed on the tray", "default": "tangent · 12 × 12 fl oz" },
+    { "type": "product", "id": "bundle_product", "label": "Bundle product (12 cans)" },
+    { "type": "range", "id": "prefill", "label": "Cans pre-filled", "min": 0, "max": 12, "step": 1, "default": 8 }
+  ],
+  "blocks": [
+    { "type": "flavour", "name": "Flavour", "limit": 6, "settings": [ { "type": "product", "id": "product", "label": "Flavour product" } ] }
+  ],
+  "presets": [ { "name": "Build-a-box", "blocks": [ { "type": "flavour" }, { "type": "flavour" }, { "type": "flavour" }, { "type": "flavour" } ] } ]
+}
+{% endschema %}

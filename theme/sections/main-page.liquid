@@ -1,0 +1,7 @@
+<section class="page-hero"><div class="container">
+  <h1>{{ page.title | escape }}</h1>
+</div></section>
+<section class="section"><div class="container rte" style="max-width: 760px">{{ page.content }}</div></section>
+{% schema %}
+{ "name": "Page content", "settings": [] }
+{% endschema %}

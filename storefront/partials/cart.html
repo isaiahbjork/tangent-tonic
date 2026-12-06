@@ -1,0 +1,37 @@
+<div class="cart-scrim" data-cart-close hidden></div>
+<aside class="cart" id="cart" aria-label="Your cart" aria-modal="true" role="dialog" hidden tabindex="-1" data-lenis-prevent>
+  <header class="cart-head">
+    <h2 class="cart-title">Your cart</h2>
+    <button class="icon-btn" type="button" data-cart-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Close cart</span></button>
+  </header>
+  <div class="ship-meter" data-ship-meter>
+    <p class="ship-text" data-ship-text aria-live="polite">Add $45.00 for free shipping</p>
+    <div class="ship-bar" role="progressbar" aria-label="Progress to cart rewards" aria-valuemin="0" aria-valuemax="95" aria-valuenow="0"><span data-ship-fill></span></div>
+    <ol class="tiers" data-tiers aria-label="Rewards"></ol>
+  </div>
+  <p class="offer-row" data-offer hidden></p>
+  <div class="cart-body" data-cart-body></div>
+  <div class="cart-empty" data-cart-empty hidden>
+    <svg class="empty-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 52h80l-8 50a6 6 0 0 1-6 5H34a6 6 0 0 1-6-5Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M40 52V36M60 52V30M80 52V36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="26" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="84" cy="14" r="3.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    <p class="empty-title">Your crate is empty.</p>
+    <p>The variety pack is the easy way in: three cans of each flavour, $36.</p>
+    <a class="btn btn-primary" href="./product.html?f=variety">Shop the variety pack</a>
+  </div>
+  <footer class="cart-foot" data-cart-foot>
+    <details class="gift">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> Add a gift note <span class="opt">(optional)</span></summary>
+      <label for="gift-note" class="sr-only">Gift note</label>
+      <textarea id="gift-note" rows="3" maxlength="200" placeholder="Printed on the packing slip. Prices are left off gift orders."></textarea>
+    </details>
+    <dl class="cart-totals">
+      <div><dt>Subtotal</dt><dd data-cart-subtotal>$0.00</dd></div>
+      <div data-discount-row hidden><dt data-discount-label>Discount</dt><dd data-discount></dd></div>
+      <div class="cart-total"><dt>Total</dt><dd data-cart-total>$0.00</dd></div>
+    </dl>
+    <p class="cart-meta"><span data-cart-shipping>Shipping at checkout</span> <i aria-hidden="true">·</i> <span data-installments></span></p>
+    <p class="cart-eta" data-eta></p>
+    <button class="btn btn-primary btn-block" type="button" data-checkout>Check out as guest</button>
+    <p class="cart-fine">Guest checkout, no account needed <i aria-hidden="true">·</i> Shop Pay, Apple Pay, Google Pay, Visa, Mastercard, Amex</p>
+    <p class="cart-note" data-checkout-msg aria-live="polite"></p>
+  </footer>
+</aside>

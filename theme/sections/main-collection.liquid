@@ -1,0 +1,23 @@
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">{{ collection.title | escape }}</li></ol></nav>
+  <h1>{{ collection.title | escape }}</h1>
+  {%- if collection.description != blank -%}<div class="lede">{{ collection.description }}</div>{%- endif -%}
+</div></section>
+<section class="section"><div class="container">
+  {%- paginate collection.products by section.settings.per_page -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="grid-products">
+        {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}<nav class="pagination" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- else -%}
+      <div class="empty-state"><p class="empty-title">{{ 'collections.empty' | t }}</p><a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">{{ 'collections.shop_all' | t }}</a></div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [ { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 } ]
+}
+{% endschema %}

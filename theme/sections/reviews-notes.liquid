@@ -1,0 +1,46 @@
+<section class="section reviews" id="reviews" aria-labelledby="rv-{{ section.id }}">
+  <div class="container">
+    <div class="reviews-head" data-reveal>
+      <p class="rating-big"><span class="num">{{ section.settings.rating }}</span>{% render 'stars' %}<span class="rating-sub">{{ section.settings.rating_note | escape }}</span></p>
+      <h2 id="rv-{{ section.id }}">{{ section.settings.title }}</h2>
+    </div>
+    <div class="notes">
+      {%- for block in section.blocks -%}
+        <figure class="note" data-reveal {{ block.shopify_attributes }}>
+          <p class="sr-only">{{ 'products.rated' | t: n: block.settings.stars }}</p>
+          <span class="stars" aria-hidden="true">{%- for i in (1..block.settings.stars) -%}<svg class="icon"><use href="#i-star"/></svg>{%- endfor -%}</span>
+          <blockquote><p>{{ block.settings.quote | escape }}</p></blockquote>
+          <figcaption>{{ block.settings.author | escape }}<span>{{ block.settings.meta | escape }}</span></figcaption>
+          {%- if block.settings.reply != blank -%}<div class="reply"><strong>{{ 'products.reply_from' | t: name: block.settings.reply_author }}</strong>{{ block.settings.reply | escape }}</div>{%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.stores_link != blank -%}
+      <div class="stores-cta" data-reveal><p>{{ section.settings.stores_text | escape }}</p><a class="btn" href="{{ section.settings.stores_link }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{ section.settings.stores_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "We answer the hard ones, too." },
+    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.7" },
+    { "type": "text", "id": "rating_note", "label": "Rating note", "default": "from 2,140 verified buyers" },
+    { "type": "text", "id": "stores_text", "label": "Store CTA text", "default": "In 600+ stores across the West." },
+    { "type": "text", "id": "stores_label", "label": "Store CTA label", "default": "Find a store near you" },
+    { "type": "url", "id": "stores_link", "label": "Store locator link" }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "settings": [
+      { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "textarea", "id": "quote", "label": "Quote" },
+      { "type": "text", "id": "author", "label": "Name" },
+      { "type": "text", "id": "meta", "label": "Location / status" },
+      { "type": "text", "id": "reply_author", "label": "Reply from", "default": "Tangent customer care" },
+      { "type": "textarea", "id": "reply", "label": "Brand reply (answer negative reviews)" }
+    ] }
+  ],
+  "presets": [ { "name": "Reviews", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
+}
+{% endschema %}

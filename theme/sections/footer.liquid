@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-news">
+      <h2 class="footer-title">{{ section.settings.news_heading | escape }}</h2>
+      {%- form 'customer', class: 'news-form', id: 'footer-news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="news-email">{{ 'footer.email' | t }} <span class="req-note">({{ 'general.required' | t }})</span></label>
+        <div class="news-row">
+          <input id="news-email" name="contact[email]" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="news-msg">
+          <button class="btn btn-on-dark" type="submit">{{ 'footer.sign_up' | t }}</button>
+        </div>
+        <p class="news-msg" id="news-msg" aria-live="polite">
+          {%- if form.posted_successfully? -%}{{ 'footer.thanks' | t }}{%- endif -%}
+          {%- if form.errors -%}{{ form.errors.translated_fields.email }} {{ form.errors.messages.email }}{%- endif -%}
+        </p>
+      {%- endform -%}
+    </div>
+    <nav class="footer-links" aria-label="{{ 'general.footer_nav' | t }}">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.heading | escape }}</h3>
+          <ul>{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}</ul>
+        </div>
+      {%- endfor -%}
+    </nav>
+  </div>
+  {%- assign word = section.settings.wordmark | split: '' -%}
+  <div class="footer-word" aria-hidden="true" data-squash><svg class="footer-mark" viewBox="0 0 40 40"><circle cx="17" cy="17.5" r="9" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12.4 37.5 34.9 24.5" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>{%- for ch in word -%}<span>{{ ch }}</span>{%- endfor -%}</div>
+  <div class="container footer-legal">
+    <p>{{ section.settings.disclaimer | escape }}</p>
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal | escape }}</p>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "One email a month. New flavours first." },
+    { "type": "text", "id": "wordmark", "label": "Big wordmark (squashes on hover)", "default": "tangent" },
+    { "type": "textarea", "id": "disclaimer", "label": "FDA disclaimer", "default": "* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease." },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "Portland, Oregon." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Link column", "limit": 4, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] }
+  ]
+}
+{% endschema %}

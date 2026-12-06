@@ -1,0 +1,280 @@
+{%- comment -%}
+  Product page: 3D can (drag to turn) over poster, flavour switcher that recolours the page and
+  navigates between flavour products, pack size, subscribe & save (selling plans), quantity stepper,
+  delivery date with cutoff countdown, HTML nutrition panel, in-scale size guide, sticky add-to-cart.
+{%- endcomment -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- comment -%} no variant in the URL: open on the 12-pack, the pack the rest of the site prices from {%- endcomment -%}
+{%- unless product.selected_variant -%}
+  {%- for v in product.variants -%}{%- if v.option1 contains '12' and v.available -%}{%- assign current_variant = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- endunless -%}
+{%- assign flavour_collection = collections[settings.flavour_collection] -%}
+{%- assign plan_group = product.selling_plan_groups.first -%}
+<section class="pdp" aria-labelledby="pdp-title" data-product-section data-product-handle="{{ product.handle }}">
+  <div class="container pdp-grid">
+    <nav class="crumbs pdp-crumbs" aria-label="{{ 'general.breadcrumb' | t }}"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li><a href="{{ routes.all_products_collection_url }}">{{ 'general.shop' | t }}</a></li><li aria-current="page">{{ product.title | escape }}</li></ol></nav>
+
+    <div class="pdp-media">
+      <div class="pdp-stage" data-pdp-stage>
+        {%- if product.metafields.tangent.base != blank -%}
+          <div class="hero-disc" aria-hidden="true"></div>
+          <div class="hero-line" aria-hidden="true"></div>
+          <div class="hero-can">
+            <div class="hero-shadow" aria-hidden="true"></div>
+            <img class="hero-poster" data-poster src="{{ 'poster-can-' | append: product.handle | append: '.webp' | asset_url }}" width="900" height="1080" alt="{{ product.title | escape }}">
+            <canvas class="hero-canvas" data-pdp-canvas aria-hidden="true"></canvas>
+          </div>
+          <p class="stage-hint">{{ 'products.drag_hint' | t }}</p>
+        {%- elsif product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1200 | image_tag: class: 'hero-poster', widths: '450,600,900,1200', sizes: '(min-width: 900px) 45vw, 80vw' }}
+        {%- endif -%}
+      </div>
+        {%- if section.settings.show_scale -%}
+        {%- comment -%} the gallery under the can: the product's photographs (first two images) and the size drawing {%- endcomment -%}
+        <div class="pdp-gallery" aria-label="{{ 'products.gallery' | t }}">
+          {%- assign photos = product.media | where: 'media_type', 'image' -%}
+          {%- if photos.size > 0 -%}
+            <div class="pdp-photos">
+              {%- for m in photos limit: 2 -%}
+                <figure>{{ m | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 900px) 22vw, 76vw', alt: m.alt }}{%- if m.alt != blank -%}<figcaption>{{ m.alt | escape }}</figcaption>{%- endif -%}</figure>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <figure class="scale-card">{%- render 'size-guide', handle: product.handle -%}<figcaption>{{ section.settings.scale_caption | escape }}</figcaption></figure>
+        </div>
+        {%- endif -%}
+    </div>
+
+    <div class="pdp-buy">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            {%- liquid
+              assign tag_badge = blank
+              if block.settings.restock_tag != blank and product.tags contains block.settings.restock_tag
+                assign tag_badge = 'products.badge_restock' | t
+              elsif block.settings.bestseller_tag != blank and product.tags contains block.settings.bestseller_tag
+                assign tag_badge = 'products.badge_bestseller' | t
+              endif
+            -%}
+            <p class="eyebrow" {{ block.shopify_attributes }}>{{ product.type | escape }}{% if tag_badge != blank %} <span class="tag-badge">{{ tag_badge }}</span>{% endif %}</p>
+            <h1 id="pdp-title">{{ product.title | escape }}</h1>
+            {%- if product.metafields.reviews.rating.value != blank -%}
+              <a class="pdp-rating" href="#reviews">{% render 'stars' %}<span>{{ product.metafields.reviews.rating.value.rating | round: 1 }} · {{ product.metafields.reviews.rating_count.value }} {{ 'products.reviews' | t }}</span></a>
+            {%- endif -%}
+            <p class="pdp-price" data-pdp-price>{{ product.selected_or_first_available_variant.price | money }}</p>
+          {%- when 'description' -%}
+            <div class="pdp-notes" {{ block.shopify_attributes }}>{{ product.description }}</div>
+          {%- when 'buy' -%}
+            {%- form 'product', product, class: 'buy', data-buy: '' -%}
+              {%- if product.metafields.tangent.base != blank and flavour_collection.products.size > 1 -%}
+                <fieldset class="opt">
+                  <legend>{{ 'products.flavour' | t }}: <strong>{{ product.title | escape }}</strong></legend>
+                  <div class="swatches" role="radiogroup" aria-label="{{ 'products.flavour' | t }}" data-flavour-switch data-navigate>
+                    {%- for p in flavour_collection.products -%}{% render 'flavour-swatch', p: p, current: product.handle, style: 'swatch' %}{%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endif -%}
+              {%- unless product.has_only_default_variant -%}
+                <fieldset class="opt">
+                  <legend>{{ product.options.first }}</legend>
+                  <div class="packs">
+                    {%- for v in product.variants -%}
+                      {%- assign pack = v.option1 | split: '-' | first | plus: 0 -%}
+                      <label class="pack"><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price }}" data-pack="{{ pack }}"{% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %} data-stock="{{ v.inventory_quantity }}"{% endif %} {% if v.id == current_variant.id %}checked{% endif %} {% unless v.available %}disabled{% endunless %}>
+                        <span><strong>{{ v.title | escape }}</strong><span>{{ v.price | money }}</span><small>{% if pack > 0 %}{%- assign per = v.price | divided_by: pack | money -%}{{ 'products.per_can' | t: price: per }}{% endif %}{% unless v.available %} · {{ 'products.sold_out' | t }}{% endunless %}</small></span></label>
+                    {%- endfor -%}
+                  </div>
+                  {%- comment -%} real scarcity only: theme.js shows "Only N left" from tracked inventory at or below the setting {%- endcomment -%}
+                  {%- assign cv_low = false -%}
+                  {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}{%- assign cv_low = true -%}{%- endif -%}
+                  <p class="stock-line" data-stock-line aria-live="polite"{% unless cv_low %} hidden{% endunless %}>{% if cv_low %}{{ 'products.low_stock' | t: count: current_variant.inventory_quantity }}{% endif %}</p>
+                  {%- if block.settings.show_upgrade -%}<p class="nudge" data-nudge hidden></p>{%- endif -%}
+                </fieldset>
+              {%- else -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+              {%- endunless -%}
+              {%- if plan_group -%}
+                {%- assign pa = plan_group.selling_plans.first.price_adjustments.first -%}
+                <fieldset class="opt">
+                  <legend>{{ 'products.how_often' | t }}</legend>
+                  <div class="plans" data-plans>
+                    {%- unless product.requires_selling_plan -%}
+                      <label class="plan"><input type="radio" name="purchase" value="once"><span><strong>{{ 'products.one_time' | t }}</strong><span data-once-price>{{ current_variant.price | money }}</span></span></label>
+                    {%- endunless -%}
+                    <label class="plan"><input type="radio" name="purchase" value="sub" checked data-discount="{{ pa.value }}"><span><strong>{{ 'products.subscribe' | t: pct: pa.value }} <em class="badge">{{ 'products.most_picked' | t }}</em></strong><span data-sub-price></span>
+                      <span class="plan-extra">
+                        <select name="selling_plan" aria-label="{{ 'products.frequency' | t }}" data-freq>
+                          {%- for sp in plan_group.selling_plans -%}<option value="{{ sp.id }}"{% if forloop.index == 2 %} selected{% endif %}>{{ sp.name }}</option>{%- endfor -%}
+                        </select>
+                        <span class="plan-note"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>{{ 'products.skip_cancel_long' | t }}</span>
+                      </span></span></label>
+                  </div>
+                </fieldset>
+              {%- endif -%}
+              <div class="buy-row">
+                <div class="stepper stepper-lg" role="group" aria-label="{{ 'products.quantity' | t }}">
+                  <button type="button" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg><span class="sr-only">{{ 'cart.decrease' | t }}</span></button>
+                  <input type="number" name="quantity" value="1" min="1" max="10" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}" data-qty>
+                  <button type="button" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="sr-only">{{ 'cart.increase' | t }}</span></button>
+                </div>
+                <button class="btn btn-primary atc" type="submit" data-atc {% unless current_variant.available %}disabled{% endunless %}>
+                  {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }} — <span data-atc-price aria-live="polite">{{ current_variant.price | money }}</span>{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                </button>
+              </div>
+              {%- comment -%} Shop Pay Installments ("or 4 payments of ...") and the express checkout buttons, both from Shopify {%- endcomment -%}
+              <div class="installments" data-payment-terms>{{ form | payment_terms }}</div>
+              {%- if block.settings.show_express -%}
+                <div class="express">
+                  {{ form | payment_button }}
+                  {%- if shop.enabled_payment_types.size > 0 -%}
+                    <ul class="pay-icons pay-icons--svg" aria-label="{{ 'cart.accepted_payments' | t }}">
+                      {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {% render 'delivery-estimate' %}
+            {%- endform -%}
+          {%- when 'assurance' -%}
+            <ul class="assure-row" {{ block.shopify_attributes }}>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>{{ block.settings.guarantee_title | escape }}</strong>{{ block.settings.guarantee_text | escape }}</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg><span><strong>{{ block.settings.returns_title | escape }}</strong>{{ block.settings.returns_text | escape }}</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span><strong>{{ 'cart.free_shipping' | t }}</strong>{{ 'products.free_ship' | t: amount: settings.free_shipping_threshold }}</span></li>
+            </ul>
+          {%- when 'starter' -%}
+            {%- assign sp = block.settings.product -%}
+            {%- if sp != blank and sp.available and sp.id != product.id -%}
+              {%- assign sp_price = sp.price | money_without_trailing_zeros -%}
+              <form class="starter" data-quick-add data-label="{{ sp.title | escape }}" {{ block.shopify_attributes }}>
+                <input type="hidden" name="id" value="{{ sp.selected_or_first_available_variant.id }}">
+                {{ block.settings.lead | escape }} <button type="submit" class="link-btn">{{ block.settings.link | replace: '[product]', sp.title | replace: '[price]', sp_price | escape }}</button>
+              </form>
+            {%- endif -%}
+          {%- when 'nutrition' -%}
+            <div class="accordions" {{ block.shopify_attributes }}>
+              <details><summary>{{ 'products.nutrition' | t }}</summary>{% render 'nutrition-facts', product: product %}</details>
+              {%- if product.metafields.tangent.ingredients != blank -%}<details><summary>{{ 'products.ingredients' | t }}</summary><p>{{ product.metafields.tangent.ingredients.value }}</p></details>{%- endif -%}
+              <details><summary>{{ 'products.shipping_returns' | t }}</summary><p>{{ block.settings.shipping_text | escape }}</p></details>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- comment -%}
+    How it drinks: a band in the flavour's deep colour with three words, the sip in order, how to serve it and
+    the ingredients photographed on the disc. One "Tasting notes" block per product; a block with no product
+    set is used for any product that has none of its own.
+  {%- endcomment -%}
+  {%- liquid
+    assign taste = blank
+    assign has_taste = false
+    for block in section.blocks
+      if block.type != 'taste'
+        continue
+      endif
+      if block.settings.product != blank and block.settings.product.id == product.id
+        assign taste = block
+        assign has_taste = true
+        break
+      endif
+      if block.settings.product == blank and has_taste == false
+        assign taste = block
+        assign has_taste = true
+      endif
+    endfor
+    assign pic_classes = 'a,b,c,d' | split: ','
+  -%}
+  {%- if has_taste -%}
+  <div class="taste" {{ taste.shopify_attributes }}>
+    <div class="container taste-grid">
+      <div class="taste-copy">
+        <p class="eyebrow">{{ taste.settings.eyebrow | escape }}</p>
+        <h2>{{ taste.settings.title }}</h2>
+        <ol class="sips">
+          {%- for i in (1..3) -%}
+            {%- assign label_key = 'label_' | append: i -%}
+            {%- assign text_key = 'text_' | append: i -%}
+            {%- if taste.settings[text_key] != blank -%}<li><span class="sip-k">{{ taste.settings[label_key] | escape }}</span><p>{{ taste.settings[text_key] | escape }}</p></li>{%- endif -%}
+          {%- endfor -%}
+        </ol>
+        {%- if taste.settings.serve != blank -%}<p class="serve"><span class="sip-k">{{ taste.settings.serve_label | escape }}</span> <span>{{ taste.settings.serve | escape }}</span></p>{%- endif -%}
+      </div>
+      <div class="taste-art" aria-hidden="true" data-flavour="{{ product.handle }}">
+        {%- for i in (1..4) -%}
+          {%- assign art_key = 'art_' | append: i -%}
+          {%- assign pic_index = i | minus: 1 -%}
+          {%- if taste.settings[art_key] != blank -%}<img class="taste-pic taste-pic--{{ pic_classes[pic_index] }}" src="{{ taste.settings[art_key] | asset_url }}" width="520" height="520" alt="" loading="lazy" decoding="async">{%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+</section>
+<div class="sticky-atc" data-sticky-atc aria-hidden="true">
+  <div class="container sticky-inner">
+    <p><strong>{{ product.title | escape }}</strong> <span data-sticky-meta>{{ current_variant.title }}</span></p>
+    <button class="btn btn-primary sticky-btn" type="button" data-sticky-btn tabindex="-1"><span class="long">{{ 'products.add_to_cart' | t }}</span><span class="short">{{ 'products.add_short' | t }}</span></button>
+  </div>
+</div>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org", "@type": "Product", "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | json }}, "sku": {{ current_variant.sku | json }},
+    "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+    "offers": [{%- for v in product.variants -%}{ "@type": "Offer", "sku": {{ v.sku | json }}, "price": {{ v.price | divided_by: 100.0 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }}, "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}" }{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+  }
+</script>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_scale", "label": "Show in-scale size guide", "default": true },
+    { "type": "text", "id": "scale_caption", "label": "Size guide caption", "default": "Standard 12 fl oz can. Same size as a soda, fits every cup holder." }
+  ],
+  "blocks": [
+    { "type": "title", "name": "Title and rating", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Rating comes from the reviews.rating and reviews.rating_count metafields. Badges come from product tags." },
+      { "type": "text", "id": "bestseller_tag", "label": "Tag for the Bestseller badge", "default": "bestseller" },
+      { "type": "text", "id": "restock_tag", "label": "Tag for the Back in stock badge", "default": "back-in-stock" }
+    ] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [] },
+    { "type": "buy", "name": "Buy box", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_upgrade", "label": "Suggest the bigger pack on subscription", "info": "One quiet line under the pack sizes with the real per-can saving.", "default": true },
+      { "type": "checkbox", "id": "show_express", "label": "Show express checkout buttons", "default": true }
+    ] },
+    { "type": "assurance", "name": "Guarantee and returns row", "limit": 1, "settings": [
+      { "type": "text", "id": "guarantee_title", "label": "Guarantee", "default": "First order guarantee" },
+      { "type": "text", "id": "guarantee_text", "label": "Guarantee line", "default": "Not for you? Refunded, keep the cans." },
+      { "type": "text", "id": "returns_title", "label": "Returns", "default": "30-day returns" },
+      { "type": "text", "id": "returns_text", "label": "Returns line", "default": "On unopened cases, free." }
+    ] },
+    { "type": "starter", "name": "Start smaller link", "limit": 1, "settings": [
+      { "type": "product", "id": "product", "label": "Cheaper way in", "info": "e.g. the 4-can sampler. Adds it to the cart in one tap." },
+      { "type": "text", "id": "lead", "label": "Lead", "default": "Not ready for the full size?" },
+      { "type": "text", "id": "link", "label": "Link text", "info": "Use [product] and [price].", "default": "Start with the [product], [price]" }
+    ] },
+    { "type": "nutrition", "name": "Nutrition and details", "limit": 1, "settings": [
+      { "type": "textarea", "id": "shipping_text", "label": "Shipping and returns", "default": "Orders placed before 2 pm Pacific on weekdays ship the same day. Free shipping over $45. First order not for you? We refund it and you keep the cans." }
+    ] },
+    { "type": "taste", "name": "Tasting notes", "limit": 8, "settings": [
+      { "type": "paragraph", "content": "A full-width band under the buy box. Add one per product; a block with no product set is the fallback for the rest." },
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it drinks" },
+      { "type": "inline_richtext", "id": "title", "label": "Three words", "info": "Italicise the last one.", "default": "Juicy, floral, <em>dry finish.</em>" },
+      { "type": "text", "id": "label_1", "label": "First label", "default": "First sip" },
+      { "type": "text", "id": "text_1", "label": "First line" },
+      { "type": "text", "id": "label_2", "label": "Second label", "default": "Then" },
+      { "type": "text", "id": "text_2", "label": "Second line" },
+      { "type": "text", "id": "label_3", "label": "Third label", "default": "Finish" },
+      { "type": "text", "id": "text_3", "label": "Third line" },
+      { "type": "text", "id": "serve_label", "label": "Serving label", "default": "Serve" },
+      { "type": "text", "id": "serve", "label": "How to serve it" },
+      { "type": "text", "id": "art_1", "label": "Ingredient photo, large", "info": "Asset file name, e.g. ing-bo-half.webp" },
+      { "type": "text", "id": "art_2", "label": "Ingredient photo, right", "info": "Asset file name" },
+      { "type": "text", "id": "art_3", "label": "Ingredient photo, front", "info": "Asset file name" },
+      { "type": "text", "id": "art_4", "label": "Ingredient photo, top right", "info": "Asset file name (optional)" }
+    ] }
+  ]
+}
+{% endschema %}

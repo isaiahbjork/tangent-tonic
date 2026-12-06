@@ -1,0 +1,82 @@
+{%- comment -%}
+  The pour, page-wide. On the first scroll a fixed WebGL layer (assets/tangent-3d.js, pointer-events: none)
+  takes the hero can over: it is tossed into this section, lands on the ledge, the tab lifts, the lid pops,
+  and it pours each ingredient in an arc across the page into the big can that waits here and catches them.
+  The ledge and the catcher are layout anchors the layer reads. Each catch shows a big numbered beat and lights
+  its photo in the rail; when everything is in, the four stamps land.
+  Reduced motion, no WebGL and no-JS: a still poster of the pour and the full list.
+{%- endcomment -%}
+<section class="story" aria-labelledby="story-{{ section.id }}" data-story>
+  <div class="story-pin" data-story-pin>
+    <div class="story-back" aria-hidden="true"><div class="story-back-in"><div class="container story-layer"><div class="story-disc"></div></div></div></div>
+    <div class="story-sticky">
+      <img class="story-poster" data-story-poster src="{{ section.settings.poster | default: 'poster-pour-blood-orange-yuzu.webp' | asset_url }}" width="1600" height="1000" alt="{{ section.settings.poster_alt | escape }}" loading="lazy">
+      <div class="container story-layer">
+        <div class="story-copy">
+          <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          <h2 id="story-{{ section.id }}">{{ section.settings.title }}</h2>
+        </div>
+        <div class="story-ledge" data-lander aria-hidden="true"></div>
+        <div class="story-catcher" data-catcher aria-hidden="true"></div>
+        <div class="story-beat" data-beat aria-hidden="true"><span class="beat-num">01</span><span class="beat-text"><span class="beat-name"></span><span class="beat-amt"></span><span class="beat-line"></span></span></div>
+        <ul class="story-stamps" aria-label="{{ section.settings.stamps_label | escape }}">
+          {%- for i in (1..4) -%}
+            {%- capture k_num %}stamp_{{ i }}_num{% endcapture -%}{%- capture k_unit %}stamp_{{ i }}_unit{% endcapture -%}{%- capture k_label %}stamp_{{ i }}_label{% endcapture -%}
+            {%- if section.settings[k_num] != blank -%}
+              <li style="--r: {% cycle '-6deg', '4deg', '-3deg', '7deg' %}"><b>{{ section.settings[k_num] | escape }}{%- if section.settings[k_unit] != blank -%}<small>{{ section.settings[k_unit] | escape }}</small>{%- endif -%}</b><span>{{ section.settings[k_label] | escape }}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <div class="story-list">
+          <ol class="ing-list" data-ing-list>
+            {%- for block in section.blocks -%}
+              <li class="ing is-active is-done" data-ing="{{ forloop.index0 }}" data-name="{{ block.settings.name | escape }}" data-amount="{{ block.settings.amount | escape }}" data-line="{{ block.settings.line | escape }}" {{ block.shopify_attributes }}>
+                <span class="ing-pic" aria-hidden="true"><img src="{{ block.settings.pic | default: 'ing-bubbles.webp' | asset_url }}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+                <span class="ing-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                <p class="ing-name"><span>{{ block.settings.name | escape }}</span><span class="ing-amt">{{ block.settings.amount | escape }}</span></p>
+                <p class="ing-line">{{ block.settings.line | escape }}</p>
+              </li>
+            {%- endfor -%}
+          </ol>
+          <p class="fda">{{ section.settings.disclaimer | escape }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<canvas class="pour-layer" data-pour aria-hidden="true"></canvas>
+{% schema %}
+{
+  "name": "What's in the can",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What’s in the can" },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Six things go in. You can <em>pronounce</em> all of them." },
+    { "type": "text", "id": "poster", "label": "Poster asset file name", "default": "poster-pour-blood-orange-yuzu.webp", "info": "Shown with reduced motion or without WebGL." },
+    { "type": "text", "id": "poster_alt", "label": "Poster alt text", "default": "A small can tipped over a big open can, its ingredients arcing across into it." },
+    { "type": "header", "content": "Closing stamps (shown once everything is in)" },
+    { "type": "text", "id": "stamps_label", "label": "Stamps label", "default": "In every can" },
+    { "type": "text", "id": "stamp_1_num", "label": "Stamp 1 number", "default": "25" },
+    { "type": "text", "id": "stamp_1_unit", "label": "Stamp 1 unit" },
+    { "type": "text", "id": "stamp_1_label", "label": "Stamp 1 label", "default": "calories" },
+    { "type": "text", "id": "stamp_2_num", "label": "Stamp 2 number", "default": "3" },
+    { "type": "text", "id": "stamp_2_unit", "label": "Stamp 2 unit", "default": "g" },
+    { "type": "text", "id": "stamp_2_label", "label": "Stamp 2 label", "default": "cane sugar" },
+    { "type": "text", "id": "stamp_3_num", "label": "Stamp 3 number", "default": "150" },
+    { "type": "text", "id": "stamp_3_unit", "label": "Stamp 3 unit", "default": "mg" },
+    { "type": "text", "id": "stamp_3_label", "label": "Stamp 3 label", "default": "ashwagandha*" },
+    { "type": "text", "id": "stamp_4_num", "label": "Stamp 4 number", "default": "0" },
+    { "type": "text", "id": "stamp_4_unit", "label": "Stamp 4 unit" },
+    { "type": "text", "id": "stamp_4_label", "label": "Stamp 4 label", "default": "sugar substitutes, dyes or “natural flavor”" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease." }
+  ],
+  "blocks": [
+    { "type": "ingredient", "name": "Ingredient", "limit": 6, "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Ashwagandha root extract*" },
+      { "type": "text", "id": "pic", "label": "Photo asset", "info": "A cut-out ingredient photo in assets, e.g. ing-ashwa.webp. The first two rows follow the flavour.", "default": "ing-ashwa.webp" },
+      { "type": "text", "id": "amount", "label": "Amount", "default": "150 mg" },
+      { "type": "textarea", "id": "line", "label": "Line", "default": "A root used in Ayurvedic tradition for centuries." }
+    ] }
+  ],
+  "presets": [ { "name": "What's in the can", "blocks": [ { "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Find a cold one nearby",
+        "text": "<p>600+ grocers, co-ops and cafés across the West.</p>"
+      }
+    },
+    "stores": {
+      "type": "store-locator",
+      "settings": {
+        "show_map": true
+      },
+      "blocks": {
+        "store-1": {
+          "type": "store",
+          "settings": {
+            "name": "Alder Street Market",
+            "city": "Portland, OR",
+            "zip": "97205",
+            "hours": "Open until 10 pm",
+            "tags": "All 4 flavours, Cold case",
+            "lat": "45.52",
+            "lng": "-122.68"
+          }
+        },
+        "store-2": {
+          "type": "store",
+          "settings": {
+            "name": "Halcyon Grocery",
+            "city": "Seattle, WA",
+            "zip": "98122",
+            "hours": "Open until 11 pm",
+            "tags": "Cold case",
+            "lat": "47.61",
+            "lng": "-122.31"
+          }
+        },
+        "store-3": {
+          "type": "store",
+          "settings": {
+            "name": "Lakeshore Grocer",
+            "city": "Oakland, CA",
+            "zip": "94610",
+            "hours": "Open until 10 pm",
+            "tags": "All 4 flavours",
+            "lat": "37.81",
+            "lng": "-122.25"
+          }
+        },
+        "store-4": {
+          "type": "store",
+          "settings": {
+            "name": "Echo Park Provisions",
+            "city": "Los Angeles, CA",
+            "zip": "90026",
+            "hours": "Open until 11 pm",
+            "tags": "All 4 flavours, Cold case",
+            "lat": "34.08",
+            "lng": "-118.26"
+          }
+        },
+        "store-5": {
+          "type": "store",
+          "settings": {
+            "name": "Larimer Fine Foods",
+            "city": "Denver, CO",
+            "zip": "80205",
+            "hours": "Open until 9 pm",
+            "tags": "All 4 flavours",
+            "lat": "39.75",
+            "lng": "-104.98"
+          }
+        }
+      },
+      "block_order": [
+        "store-1",
+        "store-2",
+        "store-3",
+        "store-4",
+        "store-5"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "stores"
+  ]
+}

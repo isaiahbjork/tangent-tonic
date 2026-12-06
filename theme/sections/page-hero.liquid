@@ -1,0 +1,16 @@
+<section class="page-hero"><div class="container">
+  {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+  <h1>{%- if section.settings.heading != blank -%}{{ section.settings.heading }}{%- else -%}{{ page.title | escape }}{%- endif -%}</h1>
+  {%- if section.settings.text != blank -%}<div class="lede">{{ section.settings.text }}</div>{%- endif -%}
+</div></section>
+{% schema %}
+{
+  "name": "Page hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading (defaults to page title)", "info": "Italicise one word for the serif accent." },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [ { "name": "Page hero" } ]
+}
+{% endschema %}

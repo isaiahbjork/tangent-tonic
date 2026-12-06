@@ -1,0 +1,25 @@
+<section class="stats" aria-label="{{ section.settings.label | escape }}">
+  <ul class="container stats-list">
+    {%- for block in section.blocks -%}
+      <li class="stat" {{ block.shopify_attributes }}>
+        <span class="stat-num">{{ block.settings.number | escape }}{%- if block.settings.unit != blank -%}<sup>{{ block.settings.unit | escape }}</sup>{%- endif -%}</span>
+        <span class="stat-label">{{ block.settings.label | escape }}{%- if block.settings.note != blank -%} <span class="stat-note">{{ block.settings.note | escape }}</span>{%- endif -%}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{
+  "name": "Stat strip",
+  "settings": [ { "type": "text", "id": "label", "label": "Accessible label", "default": "What is in each can" } ],
+  "blocks": [
+    { "type": "stat", "name": "Stat", "limit": 4, "settings": [
+      { "type": "text", "id": "number", "label": "Number", "default": "25" },
+      { "type": "text", "id": "unit", "label": "Unit" },
+      { "type": "text", "id": "label", "label": "Label", "default": "calories" },
+      { "type": "text", "id": "note", "label": "Small note" }
+    ] }
+  ],
+  "presets": [ { "name": "Stat strip", "blocks": [ { "type": "stat" }, { "type": "stat" }, { "type": "stat" }, { "type": "stat" } ] } ]
+}
+{% endschema %}

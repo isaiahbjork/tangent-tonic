@@ -1,0 +1,72 @@
+{%- comment -%}
+  Signature hero: the brand's tangent (a disc and a line touching it once) with the can standing on the
+  touch point. Poster first, then the three.js can loads on the first interaction. Flavour chips are blocks; each points at a flavour product whose
+  tangent.* metafields recolour the whole page and repaint the can label.
+{%- endcomment -%}
+{%- assign first = section.blocks.first.settings.product -%}
+<section class="hero" aria-labelledby="hero-title-{{ section.id }}" data-hero>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="hero-title-{{ section.id }}">{{ section.settings.title }}</h1>
+      <div class="lede">{{ section.settings.text }}</div>
+      <div class="hero-ctas">
+        {%- if section.settings.cta_link != blank -%}<a class="btn btn-primary" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+        {%- if section.settings.cta2_link != blank -%}<a class="btn btn-ghost" href="{{ section.settings.cta2_link }}">{{ section.settings.cta2_label | escape }}</a>{%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+      <div class="chips-wrap">
+        <p class="chips-label" id="chips-{{ section.id }}">{{ section.settings.chips_label | escape }}</p>
+        <div class="chips" role="radiogroup" aria-labelledby="chips-{{ section.id }}" data-flavour-switch>
+          {%- for block in section.blocks -%}
+            {%- if block.settings.product != blank -%}
+              <span {{ block.shopify_attributes }} style="display:contents">{% render 'flavour-swatch', p: block.settings.product, current: first.handle, style: 'chip' %}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+      {%- if section.settings.proof != blank -%}
+        <p class="proof">{% render 'stars' %}<span>{{ section.settings.proof }}</span></p>
+      {%- endif -%}
+    </div>
+    {%- comment -%} A disc and one line that touches it; the can stands on the touch point, square to the line. {%- endcomment -%}
+    <div class="hero-stage">
+      <div class="hero-disc" aria-hidden="true"></div>
+      <div class="hero-line">{%- if section.settings.line_note != blank -%}<span class="hero-line-note">{{ section.settings.line_note }}</span>{%- endif -%}</div>
+      <div class="hero-can" data-hero-can>
+        <div class="hero-shadow" aria-hidden="true"></div>
+        {%- if first != blank -%}
+          <img class="hero-poster" data-poster src="{{ 'poster-can-' | append: first.handle | append: '.webp' | asset_url }}" width="900" height="1080" alt="{{ first.title | escape }}" fetchpriority="high">
+        {%- endif -%}
+        <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero: 3D can",
+  "tag": "div",
+  "class": "section-hero-can",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Sparkling bitter tonic · 12 fl oz" },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "info": "Italicise one word for the serif accent", "default": "Bitter first. <em>Bright</em> after." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Real citrus over a proper bitter backbone, with ashwagandha and L-theanine.* For the 4 pm slump and the 9 pm “one drink” that wasn’t.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Try the variety pack — $36" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "cta2_label", "label": "Second button label", "default": "Shop flavours" },
+    { "type": "url", "id": "cta2_link", "label": "Second button link" },
+    { "type": "inline_richtext", "id": "line_note", "label": "Note on the tangent line", "default": "tangent <em>(n.)</em> touches a circle at one point" },
+    { "type": "text", "id": "chips_label", "label": "Flavour picker label", "default": "Pick a flavour" },
+    { "type": "inline_richtext", "id": "proof", "label": "Proof line", "default": "<strong>4.7 out of 5</strong> from 2,140 reviews" }
+  ],
+  "blocks": [
+    { "type": "flavour", "name": "Flavour", "limit": 6, "settings": [
+      { "type": "product", "id": "product", "label": "Flavour product", "info": "Colours come from the product's tangent.* metafields" }
+    ] }
+  ],
+  "presets": [ { "name": "Hero: 3D can", "blocks": [ { "type": "flavour" }, { "type": "flavour" }, { "type": "flavour" }, { "type": "flavour" } ] } ]
+}
+{% endschema %}

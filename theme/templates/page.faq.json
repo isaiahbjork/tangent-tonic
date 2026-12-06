@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Questions, answered plainly"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "group-1": {
+          "type": "group",
+          "settings": {
+            "heading": "Taste"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "How bitter is it, really?",
+            "answer": "<p>Think a spritz or a grapefruit, not espresso.</p>"
+          }
+        },
+        "group-3": {
+          "type": "group",
+          "settings": {
+            "heading": "Subscriptions"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I skip or cancel?",
+            "answer": "<p>One button in your account, any time before the next order is processed. No fees.</p>"
+          }
+        },
+        "group-5": {
+          "type": "group",
+          "settings": {
+            "heading": "Shipping"
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>Orders before 2 pm Pacific on weekdays ship the same day by UPS Ground.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "group-1",
+        "question-2",
+        "group-3",
+        "question-4",
+        "group-5",
+        "question-6"
+      ]
+    },
+    "wholesale": {
+      "type": "wholesale-form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "faq",
+    "wholesale"
+  ]
+}

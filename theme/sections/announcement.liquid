@@ -1,0 +1,14 @@
+{%- if section.settings.text != blank -%}
+<p class="announce"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> {{ section.settings.text | escape }}
+  {%- if section.settings.text_2 != blank -%}<span class="announce-sep" aria-hidden="true">·</span> <span class="announce-2">{{ section.settings.text_2 | escape }}</span>{%- endif -%}
+</p>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders over $45" },
+    { "type": "text", "id": "text_2", "label": "Second text (hidden on mobile)", "default": "Subscriptions skip or cancel anytime" }
+  ]
+}
+{% endschema %}

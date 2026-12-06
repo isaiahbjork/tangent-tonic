@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>Find Tangent Tonic in a store near you</title>
+<meta name="description" content="Tangent Tonic is stocked in 600+ grocery stores, co-ops and cafés across the West. Search by city or ZIP.">
+</head>
+<body data-page="stores">
+<!-- @include header -->
+<main id="main">
+  <section class="page-hero page-hero--map"><svg class="band-coast" data-band-coast aria-hidden="true" focusable="false"></svg><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li aria-current="page">Find a store</li></ol></nav>
+    <h1>Find a cold one nearby</h1>
+    <p class="lede">600+ grocers, co-ops and cafés in Oregon, Washington, California, Idaho and Colorado. Stock changes weekly, so call ahead for a specific flavour.</p>
+    <form class="store-search" role="search" data-store-search>
+      <label for="store-q" class="sr-only">City, ZIP or store name</label>
+      <input id="store-q" type="search" placeholder="City, ZIP or store name" autocomplete="postal-code">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div></section>
+  <section class="section"><div class="container stores-layout">
+    <div class="store-map" data-map></div>
+    <div class="store-list"><p class="store-count" aria-live="polite" data-store-count></p><ul data-stores></ul>
+      <div class="empty-state" data-store-empty hidden><p class="empty-title">No stores match that search.</p><p>Try a nearby city, or order online: orders before 2 pm Pacific ship the same day.</p><a class="btn btn-primary" href="./shop.html">Order online</a></div>
+    </div>
+  </div></section>
+</main>
+<!-- @include footer -->
+<!-- @include cart -->
+<script type="module" src="./src/js/pages.js"></script>
+</body>
+</html>

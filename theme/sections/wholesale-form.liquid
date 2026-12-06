@@ -1,0 +1,27 @@
+<section class="section" id="wholesale"><div class="container" style="max-width: 880px">
+  <h2 class="h-md">{{ section.settings.heading | escape }}</h2>
+  <p>{{ section.settings.text | escape }}</p>
+  {%- form 'contact', class: 'form' -%}
+    <input type="hidden" name="contact[tags]" value="wholesale">
+    {%- if form.posted_successfully? -%}<p class="form-msg" role="status">{{ section.settings.success | escape }}</p>{%- endif -%}
+    {%- if form.errors -%}<p class="form-msg" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <div class="field"><label for="w-name">{{ 'forms.name' | t }} <span>({{ 'general.required' | t }})</span></label><input id="w-name" name="contact[name]" required autocomplete="name"></div>
+    <div class="field"><label for="w-biz">{{ 'forms.business' | t }} <span>({{ 'general.required' | t }})</span></label><input id="w-biz" name="contact[business]" required autocomplete="organization"></div>
+    <div class="field"><label for="w-email">{{ 'forms.email' | t }} <span>({{ 'general.required' | t }})</span></label><input id="w-email" name="contact[email]" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="w-phone">{{ 'forms.phone' | t }} <span>({{ 'general.optional' | t }})</span></label><input id="w-phone" name="contact[phone]" type="tel" autocomplete="tel" aria-describedby="w-phone-h"><span class="field-hint" id="w-phone-h">{{ 'forms.phone_hint' | t }}</span></div>
+    <div class="field full"><label for="w-note">{{ 'forms.message' | t }} <span>({{ 'general.optional' | t }})</span></label><textarea id="w-note" name="contact[body]" rows="4"></textarea></div>
+    <div class="full"><button class="btn btn-primary" type="submit">{{ section.settings.button | escape }}</button></div>
+  {%- endform -%}
+</div></section>
+{% schema %}
+{
+  "name": "Wholesale form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wholesale" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Grocers, cafés, offices and bars: opening orders start at 4 cases." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Send wholesale enquiry" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks. Our wholesale lead will reply within one business day." }
+  ],
+  "presets": [ { "name": "Wholesale form" } ]
+}
+{% endschema %}

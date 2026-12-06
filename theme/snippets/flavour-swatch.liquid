@@ -1,0 +1,17 @@
+{%- comment -%}
+  One radio button in a flavour switcher: a small rendered can. Accepts: p (product), current (handle),
+  style ('chip' shows the name under the can | 'swatch' keeps it for screen readers only).
+  Colours come from the product's tangent.* metafields; the can is the poster rendered from the 3D scene.
+{%- endcomment -%}
+{%- assign is_current = false -%}
+{%- if p.handle == current -%}{%- assign is_current = true -%}{%- endif -%}
+<button type="button" role="radio" aria-checked="{{ is_current }}" tabindex="{% if is_current %}0{% else %}-1{% endif %}"
+  class="{{ style | default: 'chip' }}" data-flavour="{{ p.handle }}" data-url="{{ p.url }}"
+  style="--c: {{ p.metafields.tangent.base.value }}; --d: {{ p.metafields.tangent.deep.value }};">
+  <span class="chip-can" aria-hidden="true"><img src="{{ 'poster-chip-' | append: p.handle | append: '.webp' | asset_url }}" width="76" height="138" alt="" decoding="async"></span>
+  {%- if style == 'swatch' -%}
+    <span class="sr-only">{{ p.title }}</span>
+  {%- else -%}
+    <span class="chip-name">{{ p.title }}</span>
+  {%- endif -%}
+</button>

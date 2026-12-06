@@ -1,0 +1,224 @@
+{%- comment -%}
+  Cart drawer. theme.js re-fetches this section with the Section Rendering API (?sections=cart-drawer)
+  after every add/change, so the markup below is the single source of truth.
+
+  Revenue layer, all editable (Theme settings > Cart rewards and offers, plus this section's settings):
+  - one rewards bar with three milestones: free shipping, a free gift (shown as a thumbnail), an order discount
+  - the gift line (line property _gift) is added and removed by theme.js through /cart/add.js and /cart/change.js
+  - a post-add suggestion (revealed by theme.js right after an add), free-shipping gap fillers,
+    a one-line downsell when a big pack is removed (revealed by theme.js), and the honest code countdown row
+  - totals with the real discount applications, a Shop Pay Installments note, accepted payment icons, ETA
+{%- endcomment -%}
+{%- assign t1 = settings.free_shipping_threshold | times: 100 -%}
+{%- assign t2 = settings.gift_threshold | times: 100 -%}
+{%- assign t3 = settings.tier3_threshold | times: 100 -%}
+{%- assign tm = settings.mystery_threshold | default: 0 | times: 100 -%}
+{%- assign mbox = settings.mystery_product -%}
+{%- if mbox == blank -%}{%- assign tm = 0 -%}{%- endif -%}
+{%- assign tmax = t3 | at_least: t2 | at_least: t1 | at_least: 1 -%}
+{%- assign gift_cents = 0 -%}
+{%- for item in cart.items -%}{%- if item.properties._gift -%}{%- assign gift_cents = gift_cents | plus: item.final_line_price -%}{%- endif -%}{%- endfor -%}
+{%- assign sub = cart.items_subtotal_price | minus: gift_cents -%}
+{%- assign left = t1 | minus: sub -%}
+{%- assign left_money = left | money -%}
+{%- assign left2_money = t2 | minus: sub | money -%}
+{%- assign left3_money = t3 | minus: sub | money -%}
+{%- assign t1_money = t1 | money_without_trailing_zeros -%}
+{%- assign t2_money = t2 | money_without_trailing_zeros -%}
+{%- assign t3_money = t3 | money_without_trailing_zeros -%}
+{%- assign tm_money = tm | money_without_trailing_zeros -%}
+{%- assign leftm_money = tm | minus: sub | money -%}
+{%- assign gift = settings.gift_product -%}
+<div class="cart-scrim" data-cart-close hidden></div>
+<aside class="cart" id="cart" aria-label="{{ 'cart.title' | t }}" aria-modal="true" role="dialog" hidden tabindex="-1" data-lenis-prevent>
+  <header class="cart-head">
+    <h2 class="cart-title">{{ 'cart.title' | t }}</h2>
+    <button class="icon-btn" type="button" data-cart-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">{{ 'cart.close' | t }}</span></button>
+  </header>
+  <div class="ship-meter">
+    <p class="ship-text" aria-live="polite">
+      {%- if left > 0 -%}
+        {{ 'cart.ship_left_html' | t: amount: left_money }}
+      {%- elsif gift != blank and sub < t2 -%}
+        {{ 'cart.gift_left_html' | t: amount: left2_money, gift: settings.gift_label }}
+      {%- elsif tm > 0 and sub < tm -%}
+        {{ 'cart.mystery_left_html' | t: amount: leftm_money }}
+      {%- elsif sub < t3 -%}
+        {{ 'cart.tier3_left_html' | t: amount: left3_money, reward: settings.tier3_label }}
+      {%- else -%}
+        {{ 'cart.all_rewards_html' | t }}
+      {%- endif -%}
+    </p>
+    {%- assign pct1 = t1 | times: 100 | divided_by: tmax -%}
+    {%- assign pct2 = t2 | times: 100 | divided_by: tmax -%}
+    {%- assign pctm = tm | times: 100 | divided_by: tmax -%}
+    {%- assign pct = sub | times: 100 | divided_by: tmax | at_most: 100 | at_least: 0 -%}
+    <div class="ship-bar" role="progressbar" aria-label="{{ 'cart.ship_progress' | t }}" aria-valuemin="0" aria-valuemax="{{ tmax | divided_by: 100 }}" aria-valuenow="{{ sub | at_most: tmax | divided_by: 100 }}">
+      <span style="transform: scaleX({{ pct | divided_by: 100.0 }})"></span>
+      <i style="left: {{ pct1 }}%"></i>{%- if gift != blank -%}<i style="left: {{ pct2 }}%"></i>{%- endif -%}{%- if tm > 0 -%}<i style="left: {{ pctm }}%"></i>{%- endif -%}
+    </div>
+    <ol class="tiers" aria-label="{{ 'cart.rewards' | t }}">
+      <li{% if sub >= t1 %} class="is-on"{% endif %}><span class="tier-dot"></span><span>{{ 'cart.free_shipping' | t }}<small>{{ t1_money }}</small></span></li>
+      {%- if gift != blank -%}
+        <li{% if sub >= t2 %} class="is-on"{% endif %}><span class="tier-thumb">{%- if gift.featured_image -%}{{ gift.featured_image | image_url: width: 60 | image_tag: loading: 'lazy', alt: '', width: 22, height: 30 }}{%- endif -%}</span><span>{{ settings.gift_label | escape }}<small>{{ t2_money }}</small></span></li>
+      {%- endif -%}
+      {%- if tm > 0 -%}
+        <li class="is-mystery{% if sub >= tm %} is-on{% endif %}"><span class="tier-thumb tier-thumb--box">{%- if mbox.featured_image -%}{{ mbox.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', width: 30, height: 30 }}{%- endif -%}</span><span>{{ settings.mystery_label | escape }}<small>{{ tm_money }}</small></span></li>
+      {%- endif -%}
+      <li{% if sub >= t3 %} class="is-on"{% endif %}><span class="tier-dot"></span><span>{{ settings.tier3_label | escape }}<small>{{ t3_money }}</small></span></li>
+    </ol>
+  </div>
+  {%- comment -%} theme.js fills this from the stored first-order hold (localStorage); hidden when there is none {%- endcomment -%}
+  <p class="offer-row" data-offer hidden></p>
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      <p class="empty-title">{{ 'cart.empty_title' | t }}</p>
+      <p>{{ section.settings.empty_text }}</p>
+      {%- if section.settings.empty_product != blank -%}
+        <a class="btn btn-primary" href="{{ section.settings.empty_product.url }}">{{ 'cart.empty_cta' | t: title: section.settings.empty_product.title }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- comment -%} downsell: rendered hidden; theme.js shows it after a pack of settings.downsell_min_pack cans or more is removed {%- endcomment -%}
+  {%- assign ds = settings.downsell_product -%}
+  {%- if ds != blank and ds.available -%}
+    {%- assign ds_in = false -%}{%- for item in cart.items -%}{%- if item.product_id == ds.id -%}{%- assign ds_in = true -%}{%- endif -%}{%- endfor -%}
+    {%- unless ds_in -%}
+      {%- assign ds_price = ds.price | money_without_trailing_zeros -%}
+      <div class="cart-body cart-body--slim" data-downsell hidden>
+        <form class="downsell" data-quick-add data-downsell-form>
+          <input type="hidden" name="id" value="{{ ds.selected_or_first_available_variant.id }}">
+          <span>{{ section.settings.downsell_text | replace: '[product]', ds.title | replace: '[price]', ds_price }}</span>
+          <button type="submit" class="btn btn-sm">{{ 'cart.add' | t }}<span class="sr-only"> {{ ds.title | escape }}</span></button>
+          <button type="button" class="icon-btn icon-btn-sm" data-dismiss="down"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">{{ 'cart.no_thanks' | t }}</span></button>
+        </form>
+      </div>
+    {%- endunless -%}
+  {%- endif -%}
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-body">
+      <form action="{{ routes.cart_url }}" method="post" id="cart-form">
+        <ul class="cart-lines">
+          {%- for item in cart.items -%}
+            {%- assign is_gift = false -%}{%- if item.properties._gift -%}{%- assign is_gift = true -%}{%- endif -%}
+            {%- assign pack = item.variant.option1 | split: '-' | first | plus: 0 -%}
+            <li class="cart-line{% if is_gift %} is-gift{% endif %}" data-pack="{{ pack }}" data-key="{{ item.key }}"{% if is_gift %} data-gift-line{% endif %}>
+              {%- comment -%} flavours show the rendered can (assets/poster-chip-<handle>.webp), everything else its product image {%- endcomment -%}
+              {%- if item.product.metafields.tangent.base != blank -%}
+                <span class="line-swatch line-swatch--can" style="--c: {{ item.product.metafields.tangent.base.value }}"><img src="{{ 'poster-chip-' | append: item.product.handle | append: '.webp' | asset_url }}" width="76" height="138" alt="" loading="lazy" decoding="async"></span>
+              {%- elsif item.image -%}
+                <span class="line-swatch line-swatch--glass">{{ item.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 40, height: 52 }}</span>
+              {%- else -%}
+                <span class="line-swatch" style="--c: {{ item.product.metafields.tangent.base.value | default: '#E9CFA6' }}">{% render 'can-icon' %}</span>
+              {%- endif -%}
+              <div class="line-info">
+                <p class="line-title"><a href="{{ item.url }}">{{ item.product.title | escape }}</a>{% if is_gift %} <span class="badge">{{ 'cart.free_gift' | t }}</span>{% endif %}</p>
+                {%- unless item.product.has_only_default_variant -%}<p class="line-detail">{{ item.variant.title }}</p>{%- endunless -%}
+                {%- for p in item.properties -%}{%- assign first_char = p.first | slice: 0 -%}{%- unless first_char == '_' -%}<p class="line-detail">{{ p.first }}: {{ p.last }}</p>{%- endunless -%}{%- endfor -%}
+                {%- if item.selling_plan_allocation -%}<p class="line-plan"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>{{ item.selling_plan_allocation.selling_plan.name }} · {{ 'products.skip_cancel' | t }}</p>{%- endif -%}
+                {%- if is_gift -%}
+                  {%- if item.properties._gift == 'mystery' -%}
+                    <p class="line-plan">{{ 'cart.mystery_stays' | t: amount: tm_money }}</p>
+                  {%- else -%}
+                    <p class="line-plan">{{ 'cart.gift_stays' | t: amount: t2_money }}</p>
+                  {%- endif -%}
+                {%- else -%}
+                  <div class="stepper" role="group" aria-label="{{ 'cart.quantity_for' | t: title: item.product.title }}">
+                    <button type="button" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg><span class="sr-only">{{ 'cart.decrease' | t }}</span></button>
+                    <output>{{ item.quantity }}</output>
+                    <button type="button" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="sr-only">{{ 'cart.increase' | t }}</span></button>
+                  </div>
+                {%- endif -%}
+              </div>
+              <div class="line-price">
+                <p>{% if item.final_line_price == 0 %}{{ 'cart.free' | t }}{% else %}{{ item.final_line_price | money }}{% endif %}</p>
+                {%- if item.original_line_price > item.final_line_price -%}<p class="line-compare"><s>{{ item.original_line_price | money }}</s></p>{%- endif -%}
+                {%- unless is_gift -%}<button type="button" class="link-btn" data-line="{{ forloop.index }}" data-qty="0">{{ 'cart.remove' | t }}<span class="sr-only"> {{ item.product.title | escape }}</span></button>{%- endunless -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </form>
+      {%- comment -%} post-add (after the lines, so the item just added shows first): one relevant add-on, revealed by theme.js right after an add; never blocks checkout {%- endcomment -%}
+      {%- assign pa = section.settings.post_add_product -%}
+      {%- if pa != blank and pa.available -%}
+        {%- assign pa_in = false -%}{%- for item in cart.items -%}{%- if item.product_id == pa.id -%}{%- assign pa_in = true -%}{%- endif -%}{%- endfor -%}
+        {%- unless pa_in -%}
+          <section class="post-add" aria-label="{{ 'cart.suggested' | t }}" data-post-add hidden>
+            <p class="post-add-k">{{ section.settings.post_add_heading | escape }}</p>
+            <ul class="minis">{% render 'cart-mini', p: pa, why: section.settings.post_add_line %}</ul>
+            <button type="button" class="icon-btn icon-btn-sm" data-dismiss="post"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">{{ 'cart.no_thanks' | t }}</span></button>
+          </section>
+        {%- endunless -%}
+      {%- endif -%}
+      {%- comment -%} free-shipping gap fillers: curated list, not already in the cart, priced to close the gap, two at most {%- endcomment -%}
+      {%- if left > 0 and section.settings.gap_products != blank -%}
+        {%- assign n = 0 -%}
+        {%- capture closers -%}
+          {%- for p in section.settings.gap_products -%}
+            {%- assign in_cart = false -%}{%- for item in cart.items -%}{%- if item.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
+            {%- if in_cart == false and p.available and p.price >= left and n < 2 -%}{%- assign n = n | plus: 1 -%}{% render 'cart-mini', p: p, why: p.metafields.tangent.short_line.value %}{%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if n > 0 -%}
+          <section class="gap" aria-label="{{ 'cart.gap_label' | t }}">
+            <p>{{ 'cart.gap_html' | t: amount: left_money }}</p>
+            <ul class="minis">{{ closers }}</ul>
+          </section>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    <footer class="cart-foot">
+      {%- if section.settings.show_gift_note -%}
+        <details class="gift">
+          <summary><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg> {{ 'cart.gift_message' | t }} <span class="opt">({{ 'general.optional' | t }})</span></summary>
+          <label for="cart-gift" class="sr-only">{{ 'cart.gift_message' | t }}</label>
+          <textarea id="cart-gift" name="attributes[Gift message]" form="cart-form" rows="3" maxlength="200" placeholder="{{ 'cart.gift_placeholder' | t }}" data-cart-attr="Gift message">{{ cart.attributes['Gift message'] }}</textarea>
+          <label for="cart-note" class="gift-sub">{{ 'cart.order_note' | t }}</label>
+          <textarea id="cart-note" name="note" form="cart-form" rows="2" maxlength="300" data-cart-note>{{ cart.note }}</textarea>
+        </details>
+      {%- endif -%}
+      <dl class="cart-totals">
+        <div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.items_subtotal_price | money }}</dd></div>
+        {%- for d in cart.cart_level_discount_applications -%}
+          <div><dt>{{ d.title | escape }}</dt><dd>−{{ d.total_allocated_amount | money }}</dd></div>
+        {%- endfor -%}
+        <div><dt>{{ 'cart.shipping' | t }}</dt><dd>{% if left > 0 %}{{ 'cart.shipping_at_checkout' | t }}{% else %}{{ 'cart.free' | t }}{% endif %}</dd></div>
+        <div class="cart-total"><dt>{{ 'cart.total' | t }}</dt><dd>{{ cart.total_price | money }}</dd></div>
+      </dl>
+      {%- if settings.show_installments and cart.total_price >= 5000 -%}
+        {%- assign quarter = cart.total_price | divided_by: 4 | money -%}
+        <p class="installments">{{ 'cart.installments_html' | t: amount: quarter }}</p>
+      {%- endif -%}
+      {% render 'delivery-estimate' %}
+      <button class="btn btn-primary btn-block" type="submit" name="checkout" form="cart-form">{{ 'cart.checkout_guest' | t }}</button>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="pay-icons pay-icons--svg" aria-label="{{ 'cart.accepted_payments' | t }}">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p class="cart-fine">{{ section.settings.checkout_note }}</p>
+    </footer>
+  {%- endif -%}
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "checkbox", "id": "show_gift_note", "label": "Show gift message and order note", "default": true },
+    { "type": "product", "id": "empty_product", "label": "Empty cart suggestion" },
+    { "type": "text", "id": "empty_text", "label": "Empty cart text", "default": "The variety pack is the easy way in: three cans of each flavour, $36." },
+    { "type": "header", "content": "After add to cart" },
+    { "type": "product", "id": "post_add_product", "label": "Suggest one add-on", "info": "Shown once, right after something is added. Hidden if it is already in the cart." },
+    { "type": "text", "id": "post_add_heading", "label": "Heading", "default": "Goes with it" },
+    { "type": "text", "id": "post_add_line", "label": "Line", "default": "16 oz, etched tangent mark" },
+    { "type": "header", "content": "Free-shipping gap" },
+    { "type": "product_list", "id": "gap_products", "label": "Small add-ons that close the gap", "limit": 6, "info": "Two at most show, only ones priced at or above what is left to free shipping." },
+    { "type": "header", "content": "Downsell" },
+    { "type": "text", "id": "downsell_text", "label": "Downsell line", "info": "Shown when a big pack is removed (Theme settings > Cart rewards and offers). Use [product] and [price].", "default": "Not ready for 12? Try the [product] for [price]." },
+    { "type": "header", "content": "Checkout" },
+    { "type": "text", "id": "checkout_note", "label": "Note under checkout", "default": "No account needed. You can save your details after you order. Phone number optional." }
+  ]
+}
+{% endschema %}

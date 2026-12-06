@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "What’s in the can, and why",
+        "text": "<p>Six ingredients, listed with the amount, where it comes from and what the research does and doesn’t say. No proprietary blends.</p>"
+      }
+    },
+    "blocks": {
+      "type": "ingredient-blocks",
+      "settings": {},
+      "blocks": {
+        "ingredient-1": {
+          "type": "ingredient",
+          "settings": {
+            "cutouts": "bo-half,lime-wheel",
+            "eyebrow": "Citrus · 4–5% juice",
+            "heading": "Real juice, pressed with the peel",
+            "text": "<p>Each flavour gets its own fruit: blood orange and yuzu, ruby grapefruit, Persian lime, or Montmorency cherry. We press with the peel on because that’s where the bitter oils are. It’s also why the colour of the can matches what’s inside.</p>"
+          }
+        },
+        "ingredient-2": {
+          "type": "ingredient",
+          "settings": {
+            "cutouts": "gentian,anise",
+            "eyebrow": "Botanicals · bitters",
+            "heading": "Bitterness does the work sugar usually does",
+            "text": "<p>Gentian root, rosemary, fresh ginger, kola nut and star anise. A little bitterness makes a drink taste finished, which is why we can stop at 3 g of sugar.</p>"
+          }
+        },
+        "ingredient-3": {
+          "type": "ingredient",
+          "settings": {
+            "cutouts": "ashwa-c,ashwa",
+            "eyebrow": "Ashwagandha · 150 mg",
+            "heading": "A root with a long history",
+            "text": "<p>A root used in Ayurvedic tradition for centuries. We use a standardised extract so every can carries the same amount. We use a root-only extract, tested by a third-party lab for every batch, and print the amount on the can. Research on ashwagandha is ongoing and we don’t make medical claims about it.*</p>"
+          }
+        },
+        "ingredient-4": {
+          "type": "ingredient",
+          "settings": {
+            "cutouts": "leaf",
+            "eyebrow": "L-theanine · 100 mg",
+            "heading": "The calm part of a cup of tea",
+            "text": "<p>An amino acid found naturally in green tea leaves. Roughly what is in four cups of tea, with none of the caffeine. It’s made by fermentation, not extracted from tea, so there’s no caffeine riding along.*</p>"
+          }
+        },
+        "ingredient-5": {
+          "type": "ingredient",
+          "settings": {
+            "cutouts": "bubbles",
+            "eyebrow": "Sparkling water · 3.2 vol CO₂",
+            "heading": "Carbonated hard",
+            "text": "<p>Carbonated hard so the bitterness lands crisp. No sodium added. Filtered Bull Run water from Portland, carbonated cold so the bubbles stay small.</p>"
+          }
+        },
+        "ingredient-6": {
+          "type": "ingredient",
+          "settings": {
+            "cutouts": "sugar,sugar-b,sugar-c",
+            "eyebrow": "Organic cane sugar · 3 g",
+            "heading": "A little sugar, on purpose",
+            "text": "<p>Just enough to round the edges. No stevia, no sucralose, no erythritol. 3 g is about a teaspoon’s worth across the whole can.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient-1",
+        "ingredient-2",
+        "ingredient-3",
+        "ingredient-4",
+        "ingredient-5",
+        "ingredient-6"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "blocks"
+  ]
+}

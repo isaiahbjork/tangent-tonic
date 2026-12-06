@@ -1,0 +1,89 @@
+{%- comment -%}
+  Frequently bought together + Complete it.
+  - Bundle: this product plus up to two curated products (blocks). Checkboxes, an "Add all" action and the bundle
+    saving shown when everything is ticked. The saving itself is an automatic discount you create in admin
+    (see PUSH_TO_SHOPIFY.md); the copy says so honestly ("applied at checkout").
+  - Complete it: a curated product list; when it is empty, theme.js loads Shopify's complementary
+    recommendations into it (this same section rendered by /recommendations/products?intent=complementary).
+{%- endcomment -%}
+{%- if recommendations.performed? -%}
+  {%- comment -%} rendered through the recommendations endpoint: only the Complete it cards {%- endcomment -%}
+  <ul class="complete" data-complete-recs>
+    {%- for p in recommendations.products limit: 3 -%}{% render 'complete-card', p: p %}{%- endfor -%}
+  </ul>
+{%- else -%}
+<section class="section pairs" aria-labelledby="pairs-{{ section.id }}">
+  <div class="container">
+    <h2 id="pairs-{{ section.id }}" class="h-md">{{ section.settings.heading }}</h2>
+    {%- liquid
+      assign main_v = product.selected_or_first_available_variant
+      for v in product.variants
+        assign pk = v.option1 | split: '-' | first | plus: 0
+        if pk == 12 and v.available
+          assign main_v = v
+        endif
+      endfor
+      assign full = main_v.price
+      assign count = 1
+      for block in section.blocks
+        if block.settings.product != blank and block.settings.product.id != product.id
+          assign full = full | plus: block.settings.product.selected_or_first_available_variant.price
+          assign count = count | plus: 1
+        endif
+      endfor
+      assign save = full | times: section.settings.bundle_percent | divided_by: 100
+      assign bundle = full | minus: save
+      assign bundle_money = bundle | money
+      assign full_money = full | money
+    -%}
+    {%- if count > 1 -%}
+      <div class="fbt" data-fbt data-percent="{{ section.settings.bundle_percent }}">
+        <ol class="fbt-items">
+          <li><label class="fbt-item is-on"><input type="checkbox" checked disabled data-id="{{ main_v.id }}" data-price="{{ main_v.price }}">
+            <span class="fbt-art" aria-hidden="true">{%- if product.featured_image -%}{{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 92, height: 110 }}{%- endif -%}</span>
+            <span class="fbt-text"><strong>{{ product.title | escape }}</strong><span>{{ main_v.title | escape }} · {{ 'products.this_item' | t }}</span><span class="fbt-price">{{ main_v.price | money }}</span></span></label></li>
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}{%- if p == blank or p.id == product.id -%}{%- continue -%}{%- endif -%}
+            {%- assign v = p.selected_or_first_available_variant -%}
+            <li {{ block.shopify_attributes }}><label class="fbt-item is-on"><input type="checkbox" checked data-id="{{ v.id }}" data-price="{{ v.price }}"{% unless v.available %} disabled{% endunless %}>
+              <span class="fbt-art" aria-hidden="true">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 92, height: 110 }}{%- endif -%}</span>
+              <span class="fbt-text"><strong>{{ p.title | escape }}</strong><span>{{ block.settings.line | escape }}</span><span class="fbt-price">{{ v.price | money }}</span></span></label></li>
+          {%- endfor -%}
+        </ol>
+        <div class="fbt-total">
+          <p data-fbt-total>{{ 'products.fbt_all_html' | t: price: bundle_money, full: full_money }}<br><span>{{ 'products.fbt_save' | t: pct: section.settings.bundle_percent }}</span></p>
+          <button type="button" class="btn btn-primary" data-fbt-add>{{ 'products.add_all' | t }}</button>
+        </div>
+      </div>
+    {%- endif -%}
+    {%- comment -%} a second row of one-tap add-ons: off by default, the bundle above is the page's one upsell {%- endcomment -%}
+    {%- if section.settings.show_complete -%}
+      <h3 class="complete-title">{{ section.settings.complete_heading | escape }}</h3>
+      {%- if section.settings.complete_products != blank -%}
+        <ul class="complete">
+          {%- for p in section.settings.complete_products limit: 3 -%}{%- if p.id != product.id -%}{% render 'complete-card', p: p %}{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- else -%}
+        <ul class="complete" data-recs-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=3&intent=complementary"></ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Bundle and add-ons",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Frequently bought together" },
+    { "type": "range", "id": "bundle_percent", "label": "Bundle saving shown", "info": "Create a matching automatic discount in admin so checkout honours it.", "min": 0, "max": 30, "step": 5, "unit": "%", "default": 10 },
+    { "type": "checkbox", "id": "show_complete", "label": "Show a row of add-ons under the bundle", "info": "Off by default: one upsell on the page is enough. The cart drawer offers add-ons too.", "default": false },
+    { "type": "text", "id": "complete_heading", "label": "Add-ons heading", "default": "Complete it" },
+    { "type": "product_list", "id": "complete_products", "label": "Add-ons", "limit": 3, "info": "Leave empty to use Shopify's complementary product recommendations (Search & Discovery app)." }
+  ],
+  "blocks": [ { "type": "product", "name": "Bundle product", "limit": 2, "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "line", "label": "Line", "default": "Pairs well" }
+  ] } ],
+  "presets": [ { "name": "Bundle and add-ons", "blocks": [ { "type": "product" }, { "type": "product" } ] } ]
+}
+{% endschema %}

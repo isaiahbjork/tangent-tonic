@@ -1,0 +1,22 @@
+{
+  "current": {
+    "flavour_collection": "flavours",
+    "default_flavour": "blood-orange-yuzu",
+    "free_shipping_threshold": 45,
+    "cutoff_hour": 14,
+    "transit_days": 3,
+    "enable_3d": true,
+    "enable_smooth_scroll": true,
+    "gift_product": "can-glass",
+    "exit_product": "sampler",
+    "downsell_product": "sampler",
+    "mystery_threshold": 80,
+    "mystery_product": "mystery-box"
+  },
+  "presets": {
+    "Default": {
+      "flavour_collection": "flavours",
+      "default_flavour": "blood-orange-yuzu"
+    }
+  }
+}

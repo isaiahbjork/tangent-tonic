@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ugc tool</title>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('/fonts/bricolage-wdth.woff2') format('woff2');font-weight:200 800;font-stretch:75% 100%}
+html,body{margin:0}
+.tile{width:600px;height:750px;position:relative;overflow:hidden}
+.tile svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.can{position:absolute;width:420px;height:504px;object-fit:contain;filter:drop-shadow(18px 30px 22px rgba(0,0,0,.28))}
+.art{position:absolute}
+</style></head>
+<body>
+<div class="tile" id="t"></div>
+<script type="module">
+import { toSVG } from './src/art/botanicals.js';
+import { byHandle } from './src/data/flavours.js';
+const n = +new URLSearchParams(location.search).get('n') || 1;
+const t = document.getElementById('t');
+const can = (h, x, y, r = 0, s = 1) => `<img class="can" src="/posters/can-${h}.webp" style="left:${x}px;top:${y}px;transform:rotate(${r}deg) scale(${s})">`;
+const art = (name, h, x, y, size, r = 0) => { const f = byHandle(h); return `<div class="art" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;transform:rotate(${r}deg);--art-deep:${f.deep};--art-pop:${f.pop};--art-fruit:${f.tokens.fruit};--art-fruit2:${f.tokens.fruit2};--art-cream:#FFF8EC">${toSVG(name)}</div>`; };
+const checks = (a, b) => `<svg class="bg" viewBox="0 0 600 750"><rect width="600" height="750" fill="${a}"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${i * 60}" width="30" height="750" fill="${b}" opacity=".55"/><rect y="${i * 70}" width="600" height="35" fill="${b}" opacity=".55"/>`).join('')}</svg>`;
+const scenes = {
+  1: () => checks('#FFF8EC', '#FF6A3D') + art('slice', 'blood-orange-yuzu', 330, 470, 230, 20) + art('yuzu', 'blood-orange-yuzu', 20, 40, 200, -15) + can('blood-orange-yuzu', 60, 150, -8),
+  2: () => `<svg class="bg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#C89B6D"/>${Array.from({ length: 14 }, (_, i) => `<path d="M0 ${i * 56 + 20} C200 ${i * 56 + 6} 400 ${i * 56 + 36} 600 ${i * 56 + 18}" stroke="#A97B4F" stroke-width="3" fill="none"/>`).join('')}<rect x="300" y="380" width="250" height="330" rx="8" fill="#FFF8EC" transform="rotate(8 420 540)"/>${Array.from({ length: 9 }, (_, i) => `<line x1="330" y1="${440 + i * 28}" x2="520" y2="${450 + i * 28}" stroke="#B9AFA2" stroke-width="2"/>`).join('')}<rect x="240" y="560" width="200" height="12" rx="6" fill="#161210" transform="rotate(-30 340 566)"/></svg>` + can('lime-ginger', 20, 110, 0, 0.95),
+  3: () => `<svg class="bg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#FFC9D2"/>${Array.from({ length: 10 }, (_, i) => `<line x1="${i * 75}" y1="0" x2="${i * 75}" y2="750" stroke="#FFF" stroke-width="4"/><line x1="0" y1="${i * 75}" x2="600" y2="${i * 75}" stroke="#FFF" stroke-width="4"/>`).join('')}</svg>` + art('rosemary', 'grapefruit-rosemary', 300, 420, 300, 40) + art('slice', 'grapefruit-rosemary', 380, 60, 190, -10) + can('grapefruit-rosemary', 40, 140, 6),
+  4: () => `<svg class="bg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#2A0F14"/><circle cx="470" cy="120" r="160" fill="#8E1B2E" opacity=".6"/><path d="M300 250h220l-20 420a20 20 0 0 1-20 18H340a20 20 0 0 1-20-18Z" fill="#FFF8EC" opacity=".18" stroke="#F2C6A0" stroke-width="3"/><path d="M316 380h188l-14 286a16 16 0 0 1-16 16H346a16 16 0 0 1-16-16Z" fill="#8E1B2E"/>${[[350, 420], [420, 400], [380, 480], [450, 470]].map(([x, y]) => `<rect x="${x}" y="${y}" width="56" height="56" rx="10" fill="#fff" opacity=".35" transform="rotate(14 ${x} ${y})"/>`).join('')}<path d="M440 260 C 470 230 520 240 540 210" stroke="#FF8A1F" stroke-width="16" fill="none" stroke-linecap="round"/></svg>` + can('cherry-cola-bitters', -40, 190, -6, 0.9),
+  5: () => `<svg class="bg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#9CC3D8"/><rect y="470" width="600" height="280" fill="#6E8A96"/>${Array.from({ length: 8 }, (_, i) => `<rect y="${480 + i * 34}" width="600" height="3" fill="#5A7480"/>`).join('')}<path d="M110 300h380l-30 420H140Z" fill="#E7D9BE" stroke="#161210" stroke-width="3"/><path d="M200 300c0-120 200-120 200 0" fill="none" stroke="#161210" stroke-width="12"/></svg>` + can('blood-orange-yuzu', 40, 120, -14, 0.62) + can('lime-ginger', 150, 100, 2, 0.62) + can('grapefruit-rosemary', 260, 130, 14, 0.62) + `<svg class="bg" viewBox="0 0 600 750" style="z-index:2"><path d="M110 420h380l-30 300H140Z" fill="#E7D9BE" stroke="#161210" stroke-width="3"/><text x="300" y="600" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-stretch="78%" font-size="64" fill="#161210">tangent</text></svg>`,
+  6: () => `<svg class="bg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#F3E2B8"/>${Array.from({ length: 9 }, (_, i) => `<rect x="${i * 80 - 40}" y="-50" width="40" height="900" fill="${i % 2 ? '#B7E34B' : '#FFF8EC'}" transform="rotate(12 300 375)"/>`).join('')}<g transform="translate(330 560) rotate(-12)"><circle cx="0" cy="0" r="52" fill="#161210"/><circle cx="130" cy="0" r="52" fill="#161210"/><path d="M50 -6 Q65 -24 80 -6" stroke="#161210" stroke-width="8" fill="none"/></g></svg>` + can('lime-ginger', 60, 60, 12),
+};
+t.innerHTML = scenes[n]();
+await Promise.all([...t.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+await document.fonts.ready;
+document.title = 'ready';
+</script>
+</body></html>

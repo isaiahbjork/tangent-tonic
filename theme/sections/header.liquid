@@ -1,0 +1,33 @@
+<header class="site-header" data-header>
+  <div class="header-inner container">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, {{ 'general.home' | t }}">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand-word">{{ section.settings.wordmark }}</span> <span class="brand-sub">{{ section.settings.wordmark_sub }}</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="{{ 'general.main_nav' | t }}">
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" data-menu><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">{{ 'general.menu' | t }}</span></button>
+      <a class="cart-btn" href="{{ routes.cart_url }}" aria-controls="cart" aria-expanded="false" data-cart-open>
+        <svg class="icon" aria-hidden="true"><use href="#i-crate"/></svg>
+        <span class="cart-label">{{ 'cart.label' | t }}</span>
+        <span class="cart-count" data-cart-count aria-label="{{ 'cart.items' | t: count: cart.item_count }}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "tangent" },
+    { "type": "text", "id": "wordmark_sub", "label": "Wordmark suffix", "default": "tonic" }
+  ]
+}
+{% endschema %}

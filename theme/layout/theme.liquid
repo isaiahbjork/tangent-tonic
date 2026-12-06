@@ -1,0 +1,100 @@
+<!doctype html>
+{%- comment -%} a flavour's own product page always opens in that flavour; everywhere else the visitor's last pick {%- endcomment -%}
+{%- assign page_flavour = '' -%}
+{%- if template.name == 'product' and product.metafields.tangent.base != blank -%}{%- assign page_flavour = product.handle -%}{%- endif -%}
+<html lang="{{ request.locale.iso_code }}" data-flavour="{{ page_flavour | default: settings.default_flavour }}"{% if page_flavour != blank %} data-flavour-lock{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_surface }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">
+  {%- endif -%}
+  <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
+  {{ 'bricolage-wdth.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+  {%- comment -%} Flavour palette: product metafields (namespace "tangent") drive every colour on the site. {%- endcomment -%}
+  {%- assign flavour_collection = collections[settings.flavour_collection] -%}
+  <script type="application/json" id="tt-flavours">
+    [
+      {%- for p in flavour_collection.products -%}
+        {%- if p.metafields.tangent.base != blank -%}
+        {
+          "handle": {{ p.handle | json }},
+          "name": {{ p.title | json }},
+          "short": {{ p.metafields.tangent.short_name.value | default: p.title | json }},
+          {%- comment -%} assign first: filters after `default` would run on the list too and turn it into text {%- endcomment -%}
+          {%- assign lines = p.metafields.tangent.label_lines.value -%}
+          {%- if lines == blank -%}{%- assign lines = p.title | upcase | split: ' ' -%}{%- endif %}
+          "lines": {{ lines | json }},
+          "base": {{ p.metafields.tangent.base.value | json }},
+          "deep": {{ p.metafields.tangent.deep.value | json }},
+          "pop": {{ p.metafields.tangent.pop.value | json }},
+          "botanicals": {{ p.metafields.tangent.botanicals.value | default: 'slice,yuzu' | split: ',' | json }},
+          "tokens": {
+            "surface": {{ p.metafields.tangent.base.value | json }},
+            "onSurface": {{ p.metafields.tangent.on_surface.value | default: '#161210' | json }},
+            "display": {{ p.metafields.tangent.display.value | default: p.metafields.tangent.deep.value | json }},
+            "tint": {{ p.metafields.tangent.tint.value | json }},
+            "btn": {{ p.metafields.tangent.button.value | default: p.metafields.tangent.deep.value | json }},
+            "onBtn": {{ p.metafields.tangent.on_button.value | default: '#FFF8EC' | json }},
+            "ring": {{ p.metafields.tangent.ring.value | default: p.metafields.tangent.deep.value | json }},
+            "fruit": {{ p.metafields.tangent.fruit.value | json }},
+            "fruit2": {{ p.metafields.tangent.fruit_2.value | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  </script>
+  <script>
+    {%- comment -%} paint the saved flavour before first paint (no colour flash) {%- endcomment -%}
+    (function(){try{var l=JSON.parse(document.getElementById('tt-flavours').textContent),r=document.documentElement,h=r.hasAttribute('data-flavour-lock')?r.dataset.flavour:localStorage.getItem('tt-flavour');if(r.hasAttribute('data-flavour-lock'))localStorage.setItem('tt-flavour',h);
+    var f=l.filter(function(x){return x.handle===h})[0]||l.filter(function(x){return x.handle===r.dataset.flavour})[0]||l[0];if(!f)return;r.dataset.flavour=f.handle;
+    var t=f.tokens,v={surface:t.surface,'on-surface':t.onSurface,display:t.display,tint:t.tint,btn:t.btn,'on-btn':t.onBtn,ring:t.ring,'art-deep':f.deep,'art-pop':f.pop,'art-base':f.base,'art-fruit':t.fruit,'art-fruit2':t.fruit2};
+    for(var k in v)r.style.setProperty('--'+k,v[k]);r.className+=' js';}catch(e){}})();
+  </script>
+  <script>
+    window.Tangent = {
+      routes: { cart_add_url: {{ routes.cart_add_url | json }}, cart_change_url: {{ routes.cart_change_url | json }}, cart_url: {{ routes.cart_url | json }} },
+      threeUrl: {{ 'tangent-3d.js' | asset_url | json }},
+      postersBase: {{ 'poster-can-blood-orange-yuzu.webp' | asset_url | split: 'poster-can-blood-orange-yuzu.webp' | first | json }},
+      ingBase: {{ 'ing-ice.webp' | asset_url | split: 'ing-ice.webp' | first | json }},
+      freeShipping: {{ settings.free_shipping_threshold | times: 100 }},
+      cutoffHour: {{ settings.cutoff_hour }},
+      timeZone: {{ settings.cutoff_timezone | default: 'America/Los_Angeles' | json }},
+      holidays: {{ settings.holidays | newline_to_br | strip_newlines | split: '<br />' | json }},
+      moneyFormat: {{ shop.money_format | json }},
+      giftThreshold: {{ settings.gift_threshold | times: 100 }},
+      giftVariant: {{ settings.gift_product.selected_or_first_available_variant.id | default: 0 }},
+      giftLabel: {{ settings.gift_label | json }},
+      mystery: { threshold: {{ settings.mystery_threshold | default: 0 | times: 100 }}, variant: {{ settings.mystery_product.selected_or_first_available_variant.id | default: 0 }}, label: {{ settings.mystery_label | json }}, offer: {{ settings.mystery_offer_enable | json }} },
+      offer: { code: {{ settings.first_order_code | json }}, percent: {{ settings.first_order_percent }}, minutes: {{ settings.offer_hold_minutes }} },
+      freeShippingMoney: {{ settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros | json }},
+      exitOffer: {{ settings.exit_enable | json }},
+      downsellPack: {{ settings.downsell_min_pack }},
+      lowStock: {{ settings.low_stock_threshold }},
+      productHandle: {{ product.handle | json }},
+      recsUrl: {{ routes.product_recommendations_url | json }}
+    };
+  </script>
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}">
+  {% render 'icon-sprite' %}
+  <a class="skip-link" href="#main">{{ 'accessibility.skip_to_content' | t }}</a>
+  {% sections 'header-group' %}
+  <p class="sr-only" aria-live="polite" data-live></p>
+  <main id="main" role="main">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {% section 'cart-drawer' %}
+  {%- if settings.exit_enable -%}{% render 'exit-offer' %}{%- endif -%}
+  <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+  {%- if settings.mystery_offer_enable and settings.mystery_product != blank -%}{% render 'mystery-offer' %}{%- endif -%}
+</body>
+</html>

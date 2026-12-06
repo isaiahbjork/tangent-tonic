@@ -1,0 +1,42 @@
+{%- comment -%} Store locator: stores are blocks (merchant-editable); theme.js filters by city / ZIP / name. {%- endcomment -%}
+<section class="section"><div class="container">
+  <div class="stores-layout">
+  {%- if section.settings.show_map -%}{% render 'store-map' %}{%- endif -%}
+  <div class="store-list">
+  <form class="store-search" role="search" data-store-search>
+    <label for="store-q" class="sr-only">{{ 'stores.search_label' | t }}</label>
+    <input id="store-q" type="search" placeholder="{{ 'stores.search_label' | t }}">
+    <button class="btn" type="submit">{{ 'stores.search' | t }}</button>
+  </form>
+  <p class="store-count" aria-live="polite" data-store-count></p>
+  <ul data-stores>
+    {%- for block in section.blocks -%}
+      <li class="store" data-q="{{ block.settings.name | downcase | escape }} {{ block.settings.city | downcase | escape }} {{ block.settings.zip }}" data-lat="{{ block.settings.lat | escape }}" data-lng="{{ block.settings.lng | escape }}" {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.name | escape }}</h3><p class="store-dist">{{ block.settings.hours | escape }}</p>
+        <p>{{ block.settings.city | escape }} {{ block.settings.zip | escape }}</p><p></p>
+        {%- if block.settings.tags != blank -%}<div class="tags">{%- assign tags = block.settings.tags | split: ',' -%}{%- for t in tags -%}<span>{{ t | strip | escape }}</span>{%- endfor -%}</div>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="empty-state" data-store-empty hidden><p class="empty-title">{{ 'stores.none' | t }}</p><a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">{{ 'stores.order_online' | t }}</a></div>
+  </div>
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "Store locator",
+  "settings": [
+    { "type": "checkbox", "id": "show_map", "label": "Show the western US map", "default": true, "info": "Pins use each store's latitude and longitude." }
+  ],
+  "blocks": [ { "type": "store", "name": "Store", "settings": [
+    { "type": "text", "id": "name", "label": "Name", "default": "Alder Street Market" },
+    { "type": "text", "id": "city", "label": "City, state", "default": "Portland, OR" },
+    { "type": "text", "id": "zip", "label": "ZIP", "default": "97205" },
+    { "type": "text", "id": "hours", "label": "Hours", "default": "Open until 10 pm" },
+    { "type": "text", "id": "tags", "label": "Tags (comma separated)", "default": "All 4 flavours, Cold case" },
+    { "type": "text", "id": "lat", "label": "Latitude", "default": "45.52", "info": "Decimal degrees, e.g. 45.52" },
+    { "type": "text", "id": "lng", "label": "Longitude", "default": "-122.68", "info": "Decimal degrees, west is negative" }
+  ] } ],
+  "presets": [ { "name": "Store locator", "blocks": [ { "type": "store" } ] } ]
+}
+{% endschema %}

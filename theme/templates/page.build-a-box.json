@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Build your box"
+      }
+    },
+    "box": {
+      "type": "build-a-box",
+      "settings": {
+        "bundle_product": "build-a-box",
+        "prefill": 8
+      },
+      "blocks": {
+        "flavour-1": {
+          "type": "flavour",
+          "settings": {
+            "product": "blood-orange-yuzu"
+          }
+        },
+        "flavour-2": {
+          "type": "flavour",
+          "settings": {
+            "product": "grapefruit-rosemary"
+          }
+        },
+        "flavour-3": {
+          "type": "flavour",
+          "settings": {
+            "product": "lime-ginger"
+          }
+        },
+        "flavour-4": {
+          "type": "flavour",
+          "settings": {
+            "product": "cherry-cola-bitters"
+          }
+        }
+      },
+      "block_order": [
+        "flavour-1",
+        "flavour-2",
+        "flavour-3",
+        "flavour-4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "box"
+  ]
+}

@@ -1,0 +1,15 @@
+<section class="nf404"><div class="container">
+  <p class="eyebrow">{{ 'general.error_404' | t }}</p>
+  <h1>{{ section.settings.heading }}</h1>
+  <p>{{ section.settings.text | escape }}</p>
+  <div class="hero-ctas" style="justify-content:center"><a class="btn btn-primary" href="{{ routes.root_url }}">{{ 'general.back_home' | t }}</a><a class="btn btn-ghost" href="{{ routes.all_products_collection_url }}">{{ 'collections.shop_all' | t }}</a></div>
+</div></section>
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "This page went <em>flat.</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "The link is old or mistyped. The tonic, thankfully, is still fizzy." }
+  ]
+}
+{% endschema %}

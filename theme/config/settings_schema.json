@@ -1,0 +1,314 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Tangent",
+    "theme_version": "1.0.0",
+    "theme_author": "Isaiah B.",
+    "theme_documentation_url": "https://github.com/isaiahbjork/tangent-tonic",
+    "theme_support_url": "https://github.com/isaiahbjork/tangent-tonic/issues"
+  },
+  {
+    "name": "Flavours",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Each flavour product carries its own colours in metafields (namespace tangent: base, deep, pop, on_surface, display, tint, button, on_button, ring, fruit, fruit_2, label_lines, botanicals, short_name). Switching flavour recolours the whole site and repaints the 3D can label."
+      },
+      {
+        "type": "collection",
+        "id": "flavour_collection",
+        "label": "Flavour collection"
+      },
+      {
+        "type": "text",
+        "id": "default_flavour",
+        "label": "Default flavour handle",
+        "default": "blood-orange-yuzu"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Fallback surface colour",
+        "default": "#FF6A3D"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Neutral cream",
+        "default": "#FFF8EC"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Neutral ink",
+        "default": "#161210"
+      }
+    ]
+  },
+  {
+    "name": "Shipping and delivery",
+    "settings": [
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "unit": "$",
+        "default": 45
+      },
+      {
+        "type": "range",
+        "id": "cutoff_hour",
+        "label": "Same-day ship cutoff (Pacific, 24 h)",
+        "min": 8,
+        "max": 20,
+        "step": 1,
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "transit_days",
+        "label": "Transit time (business days)",
+        "min": 1,
+        "max": 7,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "cutoff_timezone",
+        "label": "Warehouse time zone (IANA)",
+        "default": "America/Los_Angeles"
+      },
+      {
+        "type": "textarea",
+        "id": "holidays",
+        "label": "Days you don't ship",
+        "info": "One date per line, YYYY-MM-DD. Weekends are skipped automatically.",
+        "default": "2026-12-25\n2027-01-01\n2027-05-31\n2027-07-05\n2027-09-06\n2027-11-25\n2027-12-24"
+      }
+    ]
+  },
+  {
+    "name": "Cart rewards and offers",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "One progress bar, three milestones: free shipping (threshold above), a free gift, then an order discount. Create the matching discounts in Shopify admin: an automatic 'Buy X get Y' (or amount-off product) discount that makes the gift free over the gift threshold, and an automatic order discount for the third milestone. The theme adds and removes the gift line itself."
+      },
+      {
+        "type": "range",
+        "id": "gift_threshold",
+        "label": "Free gift threshold",
+        "min": 0,
+        "max": 250,
+        "step": 5,
+        "unit": "$",
+        "default": 65
+      },
+      {
+        "type": "product",
+        "id": "gift_product",
+        "label": "Free gift product"
+      },
+      {
+        "type": "text",
+        "id": "gift_label",
+        "label": "Free gift label",
+        "default": "Free glass"
+      },
+      {
+        "type": "header",
+        "content": "Mystery box"
+      },
+      {
+        "type": "number",
+        "id": "mystery_threshold",
+        "label": "Mystery box threshold (dollars)",
+        "default": 80,
+        "info": "A free sealed box is added at this subtotal and taken off below it. Make the product $0 with an automatic discount."
+      },
+      {
+        "type": "product",
+        "id": "mystery_product",
+        "label": "Mystery box product",
+        "info": "A hidden product (not on sale by itself)."
+      },
+      {
+        "type": "text",
+        "id": "mystery_label",
+        "label": "Mystery box label",
+        "default": "Mystery box"
+      },
+      {
+        "type": "checkbox",
+        "id": "mystery_offer_enable",
+        "label": "Show the mystery box offer card",
+        "default": true,
+        "info": "Once per visit, after 40% of the page or 25 seconds, never sooner than 8 seconds, and not when the cart already qualifies."
+      },
+      {
+        "type": "image_picker",
+        "id": "mystery_image",
+        "label": "Offer card image"
+      },
+      {
+        "type": "text",
+        "id": "mystery_heading",
+        "label": "Offer card heading",
+        "default": "A box we don’t sell."
+      },
+      {
+        "type": "textarea",
+        "id": "mystery_text",
+        "label": "Offer card text",
+        "default": "Spend the amount above and a sealed box ships with your order: a test-batch can that isn’t out yet, and one small thing we’re into this month."
+      },
+      {
+        "type": "url",
+        "id": "mystery_link",
+        "label": "Offer card button link"
+      },
+      {
+        "type": "text",
+        "id": "mystery_button",
+        "label": "Offer card button label",
+        "default": "Shop to [amount]",
+        "info": "[amount] becomes the threshold."
+      },
+      {
+        "type": "header",
+        "content": "Order discount"
+      },
+      {
+        "type": "range",
+        "id": "tier3_threshold",
+        "label": "Order discount threshold",
+        "min": 0,
+        "max": 300,
+        "step": 5,
+        "unit": "$",
+        "default": 95
+      },
+      {
+        "type": "text",
+        "id": "tier3_label",
+        "label": "Order discount label",
+        "default": "10% off"
+      },
+      {
+        "type": "header",
+        "content": "First-order code"
+      },
+      {
+        "type": "text",
+        "id": "first_order_code",
+        "label": "Discount code",
+        "info": "Must exist in Discounts. Offered for an email in the exit-intent dialog.",
+        "default": "HELLO10"
+      },
+      {
+        "type": "range",
+        "id": "first_order_percent",
+        "label": "Code value",
+        "min": 5,
+        "max": 30,
+        "step": 5,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "offer_hold_minutes",
+        "label": "Hold the code in the cart for",
+        "min": 5,
+        "max": 60,
+        "step": 5,
+        "unit": "min",
+        "default": 15
+      },
+      {
+        "type": "header",
+        "content": "Exit intent (desktop only, once per visit)"
+      },
+      {
+        "type": "checkbox",
+        "id": "exit_enable",
+        "label": "Show on product pages and with a non-empty cart",
+        "default": true
+      },
+      {
+        "type": "product",
+        "id": "exit_product",
+        "label": "Cheaper way in (e.g. the 4-can sampler)"
+      },
+      {
+        "type": "header",
+        "content": "Downsell"
+      },
+      {
+        "type": "product",
+        "id": "downsell_product",
+        "label": "Offer when a big pack is removed"
+      },
+      {
+        "type": "range",
+        "id": "downsell_min_pack",
+        "label": "Big pack = this many cans or more",
+        "min": 6,
+        "max": 24,
+        "step": 6,
+        "default": 12
+      },
+      {
+        "type": "header",
+        "content": "Product page"
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Show 'only N left' at or below",
+        "info": "Uses real inventory. Nothing shows for untracked products.",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "default": 10
+      },
+      {
+        "type": "checkbox",
+        "id": "show_installments",
+        "label": "Show 'or 4 payments' in the cart (Shop Pay Installments must be on)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_3d",
+        "label": "Enable 3D can (always off for reduced-motion visitors)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_smooth_scroll",
+        "label": "Smooth scroll on desktop",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

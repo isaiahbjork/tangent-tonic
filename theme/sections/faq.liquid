@@ -1,0 +1,28 @@
+{%- comment -%} FAQ accordion, grouped by "group" blocks. Native <details> so it works without JS. {%- endcomment -%}
+<div class="container faq-layout">
+  <nav class="faq-toc" aria-label="{{ 'general.faq_sections' | t }}">
+    {%- for block in section.blocks -%}{%- if block.type == 'group' -%}<a href="#{{ block.settings.heading | handleize }}">{{ block.settings.heading | escape }}</a>{%- endif -%}{%- endfor -%}
+  </nav>
+  <div class="faq-main faq-group">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'group' -%}
+        <h2 class="faq-group-title" id="{{ block.settings.heading | handleize }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+      {%- else -%}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="rte">{{ block.settings.answer }}</div></details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "FAQ",
+  "blocks": [
+    { "type": "group", "name": "Group heading", "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Subscriptions" } ] },
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "How do I skip or cancel?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>One button in your account, any time before the next order is processed.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "FAQ", "blocks": [ { "type": "group" }, { "type": "question" } ] } ]
+}
+{% endschema %}

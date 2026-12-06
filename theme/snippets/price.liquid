@@ -1,0 +1,6 @@
+{%- comment -%} Price with per-can unit price. Accepts: variant {%- endcomment -%}
+{%- assign pack = variant.option1 | split: '-' | first | plus: 0 -%}
+<span class="price">{{ variant.price | money }}</span>
+{%- if pack > 1 -%}
+  <small class="price-unit">{%- assign per = variant.price | divided_by: pack | money -%}{{ 'products.per_can' | t: price: per }}</small>
+{%- endif -%}

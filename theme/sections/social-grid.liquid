@@ -1,0 +1,41 @@
+<section class="section social" aria-labelledby="sg-{{ section.id }}">
+  <div class="container">
+    <div class="section-head social-head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="sg-{{ section.id }}">{{ section.settings.title }}</h2>
+      <p>{{ section.settings.text | escape }}</p>
+    </div>
+    <div class="ugc">
+      {%- for block in section.blocks -%}
+        <figure class="fn fn-{{ forloop.index }}" data-reveal {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 900px) 30vw, 50vw', alt: block.settings.image.alt }}
+          {%- elsif block.settings.asset != blank -%}
+            <img src="{{ block.settings.asset | asset_url }}" width="800" height="800" loading="lazy" decoding="async" alt="{{ block.settings.alt | escape }}">
+          {%- endif -%}
+          <figcaption><span>{{ block.settings.where | escape }}</span>{%- if block.settings.when != blank -%}<span>{{ block.settings.when | escape }}</span>{%- endif -%}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Field notes",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Field notes" },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Where the cans end up." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Tag us and we’ll send a can glass to our favourite each month." }
+  ],
+  "blocks": [
+    { "type": "post", "name": "Post", "limit": 5, "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "where", "label": "Where", "default": "City" },
+      { "type": "text", "id": "when", "label": "When", "default": "Saturday" },
+      { "type": "text", "id": "asset", "label": "Theme asset file name", "info": "Used when no image is picked, e.g. feed-desk.webp" },
+      { "type": "text", "id": "alt", "label": "Alt text for the asset image" }
+    ] }
+  ],
+  "presets": [ { "name": "Field notes", "blocks": [ { "type": "post" }, { "type": "post" }, { "type": "post" } ] } ]
+}
+{% endschema %}

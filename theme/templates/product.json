@@ -1,0 +1,188 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "title-1": {
+          "type": "title",
+          "settings": {}
+        },
+        "description-2": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy-3": {
+          "type": "buy",
+          "settings": {}
+        },
+        "nutrition-4": {
+          "type": "nutrition",
+          "settings": {}
+        },
+        "assure-5": {
+          "type": "assurance",
+          "settings": {}
+        },
+        "starter-6": {
+          "type": "starter",
+          "settings": {
+            "product": "sampler",
+            "lead": "Not ready for 12 cans?",
+            "link": "Start with the [product], one of each, [price]"
+          }
+        },
+        "taste-bo": {
+          "type": "taste",
+          "settings": {
+            "product": "blood-orange-yuzu",
+            "title": "Juicy, floral, <em>dry finish.</em>",
+            "text_1": "Blood orange, sharp and juicy, like biting the wedge.",
+            "text_2": "Yuzu comes up floral, more peel than juice.",
+            "text_3": "Gentian dries it out. Nothing sweet hangs around.",
+            "serve": "Cold from the can, or over ice with a strip of orange peel.",
+            "art_1": "ing-bo-half.webp",
+            "art_2": "ing-bo-wheel.webp",
+            "art_3": "ing-gentian.webp"
+          }
+        },
+        "taste-gf": {
+          "type": "taste",
+          "settings": {
+            "product": "grapefruit-rosemary",
+            "title": "Tart, herbal, <em>clean.</em>",
+            "text_1": "Pink grapefruit, pith and all. Tart before it’s anything else.",
+            "text_2": "Rosemary lifts it, like a sprig rubbed between your fingers.",
+            "text_3": "Long, clean and properly bitter.",
+            "serve": "A tall glass, a lot of ice, a rosemary sprig if you have one.",
+            "art_1": "ing-gf-half.webp",
+            "art_2": "ing-gf-wheel.webp",
+            "art_3": "ing-rosemary.webp"
+          }
+        },
+        "taste-lg": {
+          "type": "taste",
+          "settings": {
+            "product": "lime-ginger",
+            "title": "Zesty, warm, <em>bracing.</em>",
+            "text_1": "Lime zest, loud and bright.",
+            "text_2": "Ginger heat that builds for a second or two.",
+            "text_3": "A squeeze of bitterness closes it.",
+            "serve": "Ice cold with a lime wheel. Very good next to anything spicy.",
+            "art_1": "ing-lime-wheel.webp",
+            "art_2": "ing-lime-wheel.webp",
+            "art_3": "ing-ginger.webp"
+          }
+        },
+        "taste-cc": {
+          "type": "taste",
+          "settings": {
+            "product": "cherry-cola-bitters",
+            "title": "Dark fruit, spiced, <em>bitter.</em>",
+            "text_1": "Dark Montmorency cherry, sour before it’s sweet.",
+            "text_2": "Cola spice: star anise and kola nut.",
+            "text_3": "A long bitter finish, like the end of an amaro.",
+            "serve": "One big ice cube and an orange peel. The 9 pm one.",
+            "art_1": "ing-cherries3.webp",
+            "art_2": "ing-cherries2.webp",
+            "art_3": "ing-anise.webp"
+          }
+        },
+        "taste-vp": {
+          "type": "taste",
+          "settings": {
+            "product": "variety",
+            "eyebrow": "Where to start",
+            "title": "Four flavours, <em>one rule.</em>",
+            "label_1": "Easiest",
+            "text_1": "Lime Ginger. Zesty and warm, the one everybody likes first.",
+            "label_2": "Most bitter",
+            "text_2": "Grapefruit Rosemary. Pith, sprig and a long dry finish.",
+            "label_3": "After dinner",
+            "text_3": "Cherry Cola Bitters. Dark, spiced, good over one big ice cube.",
+            "serve": "Three of each. Chill the lot and work out your own order.",
+            "art_1": "ing-bo-half.webp",
+            "art_2": "ing-lime-wheel.webp",
+            "art_3": "ing-cherries3.webp",
+            "art_4": "ing-gf-wheel.webp"
+          }
+        }
+      },
+      "block_order": [
+        "title-1",
+        "description-2",
+        "buy-3",
+        "assure-5",
+        "starter-6",
+        "nutrition-4",
+        "taste-bo",
+        "taste-gf",
+        "taste-lg",
+        "taste-cc",
+        "taste-vp"
+      ]
+    },
+    "pairs": {
+      "type": "product-pairs",
+      "settings": {
+        "heading": "Frequently bought together",
+        "complete_products": [
+          "can-glass",
+          "sampler",
+          "variety"
+        ],
+        "show_complete": false
+      },
+      "blocks": {
+        "product-1": {
+          "type": "product",
+          "settings": {
+            "product": "grapefruit-rosemary",
+            "line": "Pairs well"
+          }
+        },
+        "product-2": {
+          "type": "product",
+          "settings": {
+            "product": "can-glass",
+            "line": "16 oz, etched"
+          }
+        }
+      },
+      "block_order": [
+        "product-1",
+        "product-2"
+      ]
+    },
+    "reviews": {
+      "type": "reviews-notes",
+      "settings": {
+        "title": "What buyers say"
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Bitter in the best way.",
+            "author": "Sam W.",
+            "meta": "Portland, OR · subscriber"
+          }
+        }
+      },
+      "block_order": [
+        "review-1"
+      ]
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "pairs",
+    "reviews",
+    "recent"
+  ]
+}

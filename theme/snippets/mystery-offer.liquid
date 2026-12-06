@@ -1,0 +1,35 @@
+{%- comment -%}
+  Mystery box offer (Theme settings > Cart rewards and offers > Mystery box): a small pill with a progress
+  ring that opens into a card on tap and folds back down by itself.
+  theme.js shows it once per visit, after real interest (40% of the page or 25 s, never sooner than 8 s),
+  never over the open cart or a dialog, and not when the cart already qualifies. Non-modal: no focus steal.
+{%- endcomment -%}
+{%- assign tm = settings.mystery_threshold | times: 100 -%}
+{%- assign tm_money = tm | money_without_trailing_zeros -%}
+{%- assign link = settings.mystery_link | default: routes.all_products_collection_url -%}
+<aside class="mbox is-mini" aria-labelledby="mbox-title" data-mbox data-threshold="{{ tm }}" hidden>
+  <button type="button" class="mbox-pill" aria-expanded="false" aria-controls="mbox-card">
+    <span class="mbox-ring" aria-hidden="true"><img src="{{ 'mystery-thumb.webp' | asset_url }}" alt="" width="96" height="96"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle class="mbox-ring-on" cx="24" cy="24" r="21"/></svg></span>
+    <span class="mbox-pill-text">{{ 'mystery.pill_html' | t: amount: tm_money }}</span>
+  </button>
+  <div class="mbox-card" id="mbox-card" role="group" aria-label="{{ settings.mystery_heading | escape }}">
+    <figure class="mbox-media">
+      {%- if settings.mystery_image -%}
+        {{ settings.mystery_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 480', sizes: '120px', alt: settings.mystery_image.alt }}
+      {%- else -%}
+        <img src="{{ 'mystery-box.webp' | asset_url }}" width="720" height="538" loading="lazy" alt="">
+      {%- endif -%}
+    </figure>
+    <div class="mbox-body">
+      <p class="mbox-k">{{ 'mystery.kicker' | t: amount: tm_money }}</p>
+      <h2 id="mbox-title">{{ settings.mystery_heading | escape }}</h2>
+      <p>{{ settings.mystery_text | escape }}</p>
+      <p class="mbox-left" data-mbox-left data-start="{{ 'mystery.start' | t | escape }}" data-away="{{ 'mystery.away_html' | t: amount: '%s' | escape }}"></p>
+      <div class="mbox-ctas">
+        <a class="btn btn-primary" href="{{ link }}">{{ settings.mystery_button | replace: '[amount]', tm_money | escape }}</a>
+        <button type="button" class="link-btn" data-mbox-close>{{ 'mystery.not_now' | t }}</button>
+      </div>
+    </div>
+    <button type="button" class="icon-btn icon-btn-sm mbox-x" data-mbox-fold><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">{{ 'mystery.close' | t }}</span></button>
+  </div>
+</aside>

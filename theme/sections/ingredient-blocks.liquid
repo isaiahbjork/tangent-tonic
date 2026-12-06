@@ -1,0 +1,29 @@
+<section class="section ing-blocks-section"><div class="container prose-grid">
+  {%- for block in section.blocks -%}
+    {%- comment -%} the cut-out on a tinted disc that touches the row's rule, sides alternating, numbered in pouring order {%- endcomment -%}
+    <article class="ing-block" id="ing-{{ forloop.index }}" data-reveal {{ block.shopify_attributes }}>
+      <div class="art ing-pics" aria-hidden="true">
+        {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 720 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 760px) 280px, 360px' }}
+        {%- elsif block.settings.cutouts != blank -%}
+          {%- assign cuts = block.settings.cutouts | split: ',' -%}
+          {%- assign first_row = forloop.first -%}
+          {%- for c in cuts -%}<img src="{{ 'ing-' | append: c | strip | append: '.webp' | asset_url }}" width="400" height="400" alt="" style="--i:{{ forloop.index0 }}" {% if first_row %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{%- endfor -%}
+        {%- endif -%}
+      </div>
+      <div class="ing-copy"><p class="ing-n" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p><p class="amt">{{ block.settings.eyebrow | escape }}</p><h2>{{ block.settings.heading | escape }}</h2><div class="rte">{{ block.settings.text }}</div></div>
+    </article>
+  {%- endfor -%}
+</div></section>
+{% schema %}
+{
+  "name": "Ingredient blocks",
+  "blocks": [ { "type": "ingredient", "name": "Ingredient", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Illustration" },
+    { "type": "text", "id": "cutouts", "label": "Cut-outs (theme assets)", "info": "Used when no image is set: ing-<name>.webp, comma-separated, e.g. sugar,sugar-b,sugar-c" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "L-theanine · 100 mg" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The calm part of a cup of tea" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>An amino acid found naturally in green tea leaves.*</p>" }
+  ] } ],
+  "presets": [ { "name": "Ingredient blocks", "blocks": [ { "type": "ingredient" } ] } ]
+}
+{% endschema %}

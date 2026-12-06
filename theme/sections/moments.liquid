@@ -1,0 +1,35 @@
+{%- comment -%}
+  The two moments the brand is for (4 pm and 9 pm), full bleed, people rather than product.
+  Each block: a time, a line, and an image (or a theme asset file name as a fallback).
+{%- endcomment -%}
+<section class="moments" aria-labelledby="mo-{{ section.id }}">
+  <h2 id="mo-{{ section.id }}" class="sr-only">{{ section.settings.label | escape }}</h2>
+  <div class="moments-grid">
+    {%- for block in section.blocks -%}
+      <figure class="moment" data-reveal {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '560,1000,1200', sizes: '(min-width: 900px) 50vw, 100vw', alt: block.settings.image.alt }}
+        {%- elsif block.settings.asset != blank -%}
+          <img src="{{ block.settings.asset | asset_url }}" width="1000" height="1250" loading="lazy" decoding="async" alt="{{ block.settings.alt | escape }}">
+        {%- endif -%}
+        <figcaption><b class="moment-time">{{ block.settings.time | escape }}</b><span class="moment-line">{{ block.settings.line | escape }}</span></figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moments",
+  "settings": [ { "type": "text", "id": "label", "label": "Section label (screen readers)", "default": "When to open one" } ],
+  "blocks": [
+    { "type": "moment", "name": "Moment", "limit": 2, "settings": [
+      { "type": "text", "id": "time", "label": "Time", "default": "4 pm" },
+      { "type": "text", "id": "line", "label": "Line", "default": "The slump. Something cold that isn’t a third coffee." },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "asset", "label": "Theme asset file name", "info": "Used when no image is picked, e.g. moment-pm4.webp" },
+      { "type": "text", "id": "alt", "label": "Alt text for the asset image" }
+    ] }
+  ],
+  "presets": [ { "name": "Moments", "blocks": [ { "type": "moment" }, { "type": "moment" } ] } ]
+}
+{% endschema %}

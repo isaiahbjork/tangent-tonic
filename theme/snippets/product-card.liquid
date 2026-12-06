@@ -1,0 +1,30 @@
+{%- comment -%} Product card. Accepts: product, badge (optional string) {%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- for variant in product.variants -%}{%- if variant.option1 contains '12' -%}{%- assign v = variant -%}{%- endif -%}{%- endfor -%}
+<li class="card" data-cat="{{ product.type | handleize }}">
+  <div class="card-media" style="--c: {{ product.metafields.tangent.base.value | default: 'var(--tint)' }};">
+    {%- comment -%} badges only where they mean something: bestseller / back in stock tags {%- endcomment -%}
+    {%- if badge != blank -%}<span class="card-badge">{{ badge }}</span>{%- elsif product.tags contains 'bestseller' -%}<span class="card-badge">{{ 'products.badge_bestseller' | t }}</span>{%- elsif product.tags contains 'back-in-stock' -%}<span class="card-badge">{{ 'products.badge_restock' | t }}</span>{%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(min-width: 900px) 30vw, 90vw', alt: product.featured_media.alt | default: product.title }}
+    {%- endif -%}
+  </div>
+  <div class="card-body">
+  <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  <p class="card-meta">
+    <span>{% render 'price', variant: v %}</span>
+    {%- if product.metafields.reviews.rating.value != blank -%}
+      <span>★ {{ product.metafields.reviews.rating.value.rating | round: 1 }} ({{ product.metafields.reviews.rating_count.value }})</span>
+    {%- endif -%}
+  </p>
+  {%- if v.available -%}
+    <form method="post" action="{{ routes.cart_add_url }}" data-quick-add>
+      <input type="hidden" name="id" value="{{ v.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="btn btn-ghost">{{ 'products.quick_add' | t }}<span class="sr-only"> {{ product.title | escape }}</span></button>
+    </form>
+  {%- else -%}
+    <p class="sold-out">{{ 'products.sold_out' | t }}</p>
+  {%- endif -%}
+  </div>
+</li>

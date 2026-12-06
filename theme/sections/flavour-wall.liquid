@@ -1,0 +1,66 @@
+{%- comment -%}
+  A full-bleed line, then a wall of flavour columns, each in its own tangent.* colours: the rendered can,
+  a photographed ingredient behind it, the name, three words, price and Quick add. Desktop: the hovered
+  column widens. Phones: a scroll-snap row with the next card peeking.
+{%- endcomment -%}
+<section class="section flavours" aria-labelledby="fw-{{ section.id }}">
+  <div class="flavours-head">
+    <h2 id="fw-{{ section.id }}" class="bleed-line" data-reveal>{{ section.settings.title }}</h2>
+    <div class="container flavours-sub" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <p>{{ section.settings.text | escape }}</p>
+    </div>
+  </div>
+  <div class="wall">
+    {%- for block in section.blocks -%}
+      {%- assign p = block.settings.product -%}
+      {%- if p == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign m = p.metafields.tangent -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- for variant in p.variants -%}{%- if variant.option1 contains '12' -%}{%- assign v = variant -%}{%- endif -%}{%- endfor -%}
+      <article class="wall-col" data-reveal {{ block.shopify_attributes }}
+        style="--c-base: {{ m.base.value }}; --c-on: {{ m.on_surface.value | default: '#161210' }}; --c-display: {{ m.display.value | default: m.deep.value }}; --c-deep: {{ m.deep.value }}; --c-pop: {{ m.pop.value }}; --c-btn: {{ m.button.value | default: m.deep.value }}; --c-onbtn: {{ m.on_button.value | default: '#FFF8EC' }};">
+        <div class="wall-art" aria-hidden="true">
+          {%- if block.settings.fruit != blank -%}<img class="wall-fruit" src="{{ block.settings.fruit | asset_url }}" width="520" height="520" alt="" loading="lazy" decoding="async">{%- endif -%}
+          <img class="wall-can" src="{{ 'poster-can-' | append: p.handle | append: '.webp' | asset_url }}" srcset="{{ 'poster-can-' | append: p.handle | append: '-480.webp' | asset_url }} 480w, {{ 'poster-can-' | append: p.handle | append: '.webp' | asset_url }} 900w" sizes="(max-width: 900px) 60vw, 26vw" width="900" height="1080" alt="" loading="lazy" decoding="async">
+          {%- if block.settings.fruit_2 != blank -%}<img class="wall-fruit wall-fruit--2" src="{{ block.settings.fruit_2 | asset_url }}" width="520" height="520" alt="" loading="lazy" decoding="async">{%- endif -%}
+        </div>
+        <div class="wall-text">
+          <h3><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+          {%- if block.settings.notes != blank -%}<p class="wall-notes">{{ block.settings.notes | escape | replace: ' · ', '&nbsp;· ' }}</p>{%- endif -%}
+          <div class="wall-foot">
+            <p class="wall-price">{% render 'price', variant: v %}</p>
+            <form method="post" action="{{ routes.cart_add_url }}" data-quick-add>
+              <input type="hidden" name="id" value="{{ v.id }}">
+              <button type="submit" class="btn">{{ 'products.quick_add' | t }}<span class="sr-only"> {{ p.title | escape }}</span></button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+  {%- comment -%} the can's own ribbon, unrolled under the wall; it slides as the page scrolls (CSS scroll timeline) {%- endcomment -%}
+  {%- if section.settings.ribbon != blank -%}
+    <p class="ribbon" aria-hidden="true"><span class="ribbon-track">{%- for i in (1..10) -%}<span>{{ section.settings.ribbon | escape }} · </span>{%- endfor -%}</span></p>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Flavour wall",
+  "settings": [
+    { "type": "inline_richtext", "id": "title", "label": "Full-width line", "default": "Bitter <em>on purpose.</em>" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Four flavours" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Most sparkling drinks hide behind sweetness. We lead with citrus and botanicals and let a little bitterness do the work sugar usually does." },
+    { "type": "text", "id": "ribbon", "label": "Ribbon under the wall", "info": "The line printed round the top of the can. Leave empty to hide it.", "default": "Bitter · Bright · Actually good" }
+  ],
+  "blocks": [
+    { "type": "flavour", "name": "Flavour column", "limit": 6, "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "text", "id": "notes", "label": "Three words", "default": "Juicy · Floral · Dry finish" },
+      { "type": "text", "id": "fruit", "label": "Ingredient photo behind the can", "info": "Asset file name, e.g. ing-bo-half.webp" },
+      { "type": "text", "id": "fruit_2", "label": "Ingredient photo in front", "info": "Asset file name" }
+    ] }
+  ],
+  "presets": [ { "name": "Flavour wall", "blocks": [ { "type": "flavour" }, { "type": "flavour" }, { "type": "flavour" }, { "type": "flavour" } ] } ]
+}
+{% endschema %}

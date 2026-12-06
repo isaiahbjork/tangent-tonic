@@ -1,0 +1,7 @@
+{%- comment -%}
+  Delivery date + honest cutoff countdown. Server renders a no-JS fallback; theme.js computes the
+  live text from settings.cutoff_hour (Pacific) and settings.transit_days business days.
+{%- endcomment -%}
+<p class="pdp-eta" data-eta data-transit="{{ settings.transit_days }}">
+  {{ 'products.eta_fallback' | t: days: settings.transit_days }}
+</p>
