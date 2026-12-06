@@ -58,6 +58,6 @@ export function open() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim())) { i.setAttribute('aria-invalid', 'true'); m.textContent = 'That email doesn’t look right. Check for a typo?'; i.focus(); return; }
     i.removeAttribute('aria-invalid');
     const o = claimOffer();
-    m.innerHTML = `Done. Code <strong>${o.code}</strong> is held for you for 15 minutes and is already applied in your cart.`;
+    m.innerHTML = `Done. Code <strong>${o.code}</strong> is applied in your cart.`;
   });
 }

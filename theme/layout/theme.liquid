@@ -72,7 +72,7 @@
       giftVariant: {{ settings.gift_product.selected_or_first_available_variant.id | default: 0 }},
       giftLabel: {{ settings.gift_label | json }},
       mystery: { threshold: {{ settings.mystery_threshold | default: 0 | times: 100 }}, variant: {{ settings.mystery_product.selected_or_first_available_variant.id | default: 0 }}, label: {{ settings.mystery_label | json }}, offer: {{ settings.mystery_offer_enable | json }} },
-      offer: { code: {{ settings.first_order_code | json }}, percent: {{ settings.first_order_percent }}, minutes: {{ settings.offer_hold_minutes }} },
+      offer: { code: {{ settings.first_order_code | json }}, percent: {{ settings.first_order_percent }} },
       freeShippingMoney: {{ settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros | json }},
       exitOffer: {{ settings.exit_enable | json }},
       downsellPack: {{ settings.downsell_min_pack }},

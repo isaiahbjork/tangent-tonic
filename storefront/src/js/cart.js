@@ -26,20 +26,20 @@ export function announce(msg) {
   requestAnimationFrame(() => { live.textContent = msg; });
 }
 
-/* ---------- first-order code: issued once, held for 15 minutes, never restarts ---------- */
+/* ---------- first-order code: issued once for an email, stays on the cart until checkout (no countdown) ---------- */
 export function offer() {
-  try { const o = JSON.parse(localStorage.getItem('tt-offer')); if (o?.code) return o; } catch (e) { /* ignore */ }
+  try { const o = JSON.parse(localStorage.getItem('tt-first-order')); if (o?.code) return o; } catch (e) { /* ignore */ }
   return null;
 }
 export function claimOffer() {
   const o = offer();
-  if (o) return o; // already issued: keep the original expiry
-  const n = { code: FIRST_ORDER.code, exp: Date.now() + FIRST_ORDER.holdMin * 60000 };
-  try { localStorage.setItem('tt-offer', JSON.stringify(n)); } catch (e) { /* ignore */ }
+  if (o) return o;
+  const n = { code: FIRST_ORDER.code };
+  try { localStorage.setItem('tt-first-order', JSON.stringify(n)); } catch (e) { /* ignore */ }
   render();
   return n;
 }
-const offerLive = () => { const o = offer(); return o && o.exp > Date.now() ? o : null; };
+const offerLive = () => offer();
 
 /* ---------- totals ---------- */
 const OFF_TIER = TIERS.find((t) => t.off);
@@ -159,22 +159,8 @@ function offerRow() {
   const o = offer();
   if (!o) { el.hidden = true; return; }
   el.hidden = false;
-  const left = o.exp - Date.now();
-  if (left > 0) {
-    const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
-    el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Your 10% first-order code <strong>${o.code}</strong> is held for <strong class="tnum" aria-hidden="true">${m}:${String(s).padStart(2, '0')}</strong><span class="sr-only">${m} more minutes</span>. Applied below.</span>`;
-  } else {
-    el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Your first-order code has ended. Still free shipping over $${TIERS[0].at}.</span>`;
-  }
+  el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span>Your 10% first-order code <strong>${o.code}</strong> is applied below.</span>`;
 }
-// tick once a second while the drawer is open; announce the expiry once, never every second
-let wasLive = !!offerLive();
-setInterval(() => {
-  const live = !!offerLive();
-  if (wasLive && !live) { announce(`Your first-order code has ended. Still free shipping over $${TIERS[0].at}.`); render(); }
-  wasLive = live;
-  if (!$('#cart')?.hidden) offerRow();
-}, 1000);
 
 export function render() {
   const n = count();

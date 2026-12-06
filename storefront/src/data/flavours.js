@@ -100,8 +100,8 @@ export const TIERS = [
   { at: 80, label: 'The mystery box', short: 'Mystery box', gift: 'mystery-box' },
   { at: 95, label: '10% off your order', short: '10% off', off: 0.1 },
 ];
-// first-order code offered for an email; held for 15 minutes from the moment it is issued
-export const FIRST_ORDER = { code: 'HELLO10', off: 0.1, holdMin: 15 };
+// first-order code offered for an email; it stays on the cart until checkout (no countdown)
+export const FIRST_ORDER = { code: 'HELLO10', off: 0.1 };
 export const BUNDLE_OFF = 0.1; // frequently bought together, all three
 export const LOW_STOCK = 10; // only show stock lines at or below this
 // days the warehouse doesn't ship (YYYY-MM-DD, Pacific)

@@ -1,7 +1,7 @@
 // Tangent theme runtime (vanilla ES module, no build step).
 // Flavour palette, 3D can (lazy: assets/tangent-3d.js), AJAX cart drawer (Section Rendering API),
 // product form, flavour wall quick add, build-a-box tray, store filter, delivery estimate, footer wordmark.
-// Revenue layer: rewards bar gift line, post-add, downsell, honest code hold, FBT, recommendations,
+// Revenue layer: rewards bar gift line, post-add, downsell, first-order code, FBT, recommendations,
 // real low-stock line, bigger-pack nudge, recently viewed, desktop exit offer.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -174,7 +174,7 @@ function openCart() {
   requestAnimationFrame(() => { c.classList.add('is-open'); s.classList.add('is-open'); });
   $$('[data-cart-open]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
   lockScroll(); c.focus({ preventScroll: true });
-  eta(); offerTick(true);
+  eta(); offerRow();
 }
 function closeCart() {
   const c = cartRoot(), s = $('.cart-scrim');
@@ -183,7 +183,7 @@ function closeCart() {
   $$('[data-cart-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   unlockScroll();
   setTimeout(() => { c.hidden = true; s.hidden = true; }, 320);
-  offerTick(false);
+  offerRow();
   lastFocus?.focus?.();
 }
 let postOpen = false; // show the post-add suggestion until the cart changes or it is dismissed
@@ -205,7 +205,7 @@ async function renderCart(sections, { open = true, gift = true } = {}) {
   if (open || wasOpen) { cartRoot().hidden = false; $('.cart-scrim').hidden = false; cartRoot().classList.add('is-open'); $('.cart-scrim').classList.add('is-open'); if (!wasOpen) lockScroll(); cartRoot().focus({ preventScroll: true }); }
   const pa = $('#cart [data-post-add]'); if (pa) pa.hidden = !postOpen;
   const ds = $('#cart [data-downsell]'); if (ds) ds.hidden = !flag.get('tt-down');
-  eta(); offerTick(!cartRoot().hidden);
+  eta(); offerRow();
   if (gift) return syncGift(cart, open || wasOpen);
   return cart;
 }
@@ -307,41 +307,25 @@ document.addEventListener('submit', (e) => {
   addItems([{ id: +f.querySelector('[name=id]').value, quantity: 1 }], f.dataset.label || f.closest('.card, .cf-card')?.querySelector('h3')?.textContent.trim(), { suggest: !f.closest('#cart') });
 });
 
-/* ---------------- honest first-order code hold ---------------- */
-// The code is real (Discounts in admin) and applied with /cart/update.js. The hold ends at a timestamp stored once
-// in localStorage: reloading never restarts it, and at the end the code comes off the cart and the row says so.
-const OFFER_KEY = 'tt-offer';
+/* ---------------- first-order code ---------------- */
+// The code is real (Discounts in admin, once per customer) and applied with /cart/update.js. No countdown: the
+// code stays on the cart until checkout, and the row just says it is there.
+const OFFER_KEY = 'tt-first-order';
 const readOffer = () => { try { return JSON.parse(localStorage.getItem(OFFER_KEY)); } catch (e) { return null; } };
 const cartUpdate = (body) => fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...body, sections: 'cart-drawer' }) }).then((r) => r.json());
 async function claimOffer() {
-  let o = readOffer();
-  if (!o) { o = { code: T.offer.code, until: Date.now() + T.offer.minutes * 60000 }; try { localStorage.setItem(OFFER_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } }
-  if (o.until > Date.now()) { const d = await cartUpdate({ discount: o.code }); await renderCart(d.sections, { open: false }); }
+  const o = readOffer() || { code: T.offer.code };
+  try { localStorage.setItem(OFFER_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+  const d = await cartUpdate({ discount: o.code });
+  await renderCart(d.sections, { open: false });
   return o;
 }
-let offerTimer = 0;
-function offerTick(run) {
-  clearInterval(offerTimer);
-  const paint = () => {
-    const el = $('#cart [data-offer]'), o = readOffer();
-    if (!el || !o) { if (el) el.hidden = true; return; }
-    const ms = o.until - Date.now();
-    el.hidden = false;
-    if (ms > 0) {
-      const m = Math.floor(ms / 6e4), sec = Math.floor((ms % 6e4) / 1000);
-      el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Your ${T.offer.percent}% first-order code <strong>${o.code}</strong> is held for <strong class="tnum" aria-hidden="true">${m}:${String(sec).padStart(2, '0')}</strong><span class="sr-only">${m + 1} more minutes</span>. Applied below.</span>`;
-    } else {
-      el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Your first-order code has ended. Still free shipping over ${T.freeShippingMoney}.</span>`;
-      clearInterval(offerTimer);
-      if (!o.ended) { // once: take the code off the cart and say so (never announced every second)
-        o.ended = true; try { localStorage.setItem(OFFER_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
-        announce('Your first-order code has ended.');
-        cartUpdate({ discount: '' }).then((d) => renderCart(d.sections, { open: false }));
-      }
-    }
-  };
-  paint();
-  if (run) offerTimer = setInterval(paint, 1000);
+function offerRow() {
+  const el = $('#cart [data-offer]'), o = readOffer();
+  if (!el) return;
+  if (!o) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span>Your ${T.offer.percent}% first-order code <strong>${o.code}</strong> is applied below.</span>`;
 }
 
 /* ---------------- delivery estimate (honest cutoff, computed from the clock) ---------------- */
@@ -493,7 +477,7 @@ if (exitD && T.exitOffer && matchMedia('(pointer: fine) and (min-width: 1024px)'
     const res = await fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(() => null);
     if (!res || /challenge/.test(res.url)) { form.submit(); return; } // Shopify's spam check needs the full page
     const o = await claimOffer();
-    msg.innerHTML = `Done. Code <strong>${o.code}</strong> is held for ${T.offer.minutes} minutes and is already applied in your cart.`;
+    msg.innerHTML = `Done. Code <strong>${o.code}</strong> is applied in your cart.`;
   });
 }
 

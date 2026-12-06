@@ -220,16 +220,6 @@
         "default": 10
       },
       {
-        "type": "range",
-        "id": "offer_hold_minutes",
-        "label": "Hold the code in the cart for",
-        "min": 5,
-        "max": 60,
-        "step": 5,
-        "unit": "min",
-        "default": 15
-      },
-      {
         "type": "header",
         "content": "Exit intent (desktop only, once per visit)"
       },
