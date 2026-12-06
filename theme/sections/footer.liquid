@@ -28,7 +28,7 @@
   <div class="footer-word" aria-hidden="true" data-squash><svg class="footer-mark" viewBox="0 0 40 40"><circle cx="17" cy="17.5" r="9" fill="none" stroke="currentColor" stroke-width="6"/><path d="M12.4 37.5 34.9 24.5" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>{%- for ch in word -%}<span>{{ ch }}</span>{%- endfor -%}</div>
   <div class="container footer-legal">
     <p>{{ section.settings.disclaimer | escape }}</p>
-    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal | escape }}</p>
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal | escape }}{% if section.settings.note != blank %} {{ section.settings.note | escape }}{% endif %}</p>
   </div>
 </footer>
 {% schema %}
@@ -38,7 +38,8 @@
     { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "One email a month. New flavours first." },
     { "type": "text", "id": "wordmark", "label": "Big wordmark (squashes on hover)", "default": "tangent" },
     { "type": "textarea", "id": "disclaimer", "label": "FDA disclaimer", "default": "* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease." },
-    { "type": "text", "id": "legal", "label": "Legal line", "default": "Portland, Oregon." }
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "Portland, Oregon." },
+    { "type": "text", "id": "note", "label": "Note after the legal line", "info": "For example that names, reviews and figures are illustrative. Leave empty to hide." }
   ],
   "blocks": [
     { "type": "menu", "name": "Link column", "limit": 4, "settings": [

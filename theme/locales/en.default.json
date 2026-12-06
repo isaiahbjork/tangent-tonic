@@ -67,6 +67,8 @@
   },
   "products": {
     "rating": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+    "rating_proof_html": "<strong>{{ rating }} out of 5</strong> from {{ count }} reviews",
+    "rating_from": "from {{ count }} reviews",
     "rated": "Rated {{ n }} out of 5",
     "reviews": "reviews",
     "reply_from": "Reply from {{ name }}",

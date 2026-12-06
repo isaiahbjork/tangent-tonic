@@ -4,7 +4,7 @@
 <li class="card" data-cat="{{ product.type | handleize }}">
   <div class="card-media" style="--c: {{ product.metafields.tangent.base.value | default: 'var(--tint)' }};">
     {%- comment -%} badges only where they mean something: bestseller / back in stock tags {%- endcomment -%}
-    {%- if badge != blank -%}<span class="card-badge">{{ badge }}</span>{%- elsif product.tags contains 'bestseller' -%}<span class="card-badge">{{ 'products.badge_bestseller' | t }}</span>{%- elsif product.tags contains 'back-in-stock' -%}<span class="card-badge">{{ 'products.badge_restock' | t }}</span>{%- endif -%}
+    {%- if badge != blank -%}<span class="card-badge">{{ badge }}</span>{%- elsif settings.bestseller_tag != blank and product.tags contains settings.bestseller_tag -%}<span class="card-badge">{{ 'products.badge_bestseller' | t }}</span>{%- elsif product.tags contains 'back-in-stock' -%}<span class="card-badge">{{ 'products.badge_restock' | t }}</span>{%- endif -%}
     {%- if product.featured_media -%}
       {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(min-width: 900px) 30vw, 90vw', alt: product.featured_media.alt | default: product.title }}
     {%- endif -%}
@@ -13,9 +13,7 @@
   <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
   <p class="card-meta">
     <span>{% render 'price', variant: v %}</span>
-    {%- if product.metafields.reviews.rating.value != blank -%}
-      <span>★ {{ product.metafields.reviews.rating.value.rating | round: 1 }} ({{ product.metafields.reviews.rating_count.value }})</span>
-    {%- endif -%}
+    {%- render 'rating', product: product, style: 'card' -%}
   </p>
   {%- if v.available -%}
     <form method="post" action="{{ routes.cart_add_url }}" data-quick-add>

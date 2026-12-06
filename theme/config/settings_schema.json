@@ -275,6 +275,17 @@
     ]
   },
   {
+    "name": "Badges",
+    "settings": [
+      {
+        "type": "text",
+        "id": "bestseller_tag",
+        "label": "Tag for the Bestseller badge on product cards",
+        "info": "Leave empty until sales back it up."
+      }
+    ]
+  },
+  {
     "name": "Motion",
     "settings": [
       {

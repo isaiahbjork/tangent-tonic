@@ -199,6 +199,7 @@
     "reviews": {
       "type": "reviews-notes",
       "settings": {
+        "product": "variety",
         "stores_link": "/pages/stores"
       },
       "blocks": {
