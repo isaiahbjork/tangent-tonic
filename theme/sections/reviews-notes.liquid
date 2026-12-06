@@ -1,15 +1,23 @@
 {%- comment -%}
   Reviews. The score comes from the reviews.rating / reviews.rating_count metafields (the product on a product page,
-  or the product picked here) and stays hidden at zero. Notes are hand-picked quotes; an app block can sit beside them.
+  or the product picked here). Notes are quotes the merchant adds in the editor; a reviews app block can sit beside
+  them. With no score and no notes the heading stays out too, so a new store shows no reviews at all.
 {%- endcomment -%}
 {%- liquid
   assign rated = product
   if section.settings.product != blank
     assign rated = section.settings.product
   endif
+  assign rated_count = rated.metafields.reviews.rating_count.value | default: 0
+  assign has_reviews = false
+  if rated_count > 0 or section.blocks.size > 0
+    assign has_reviews = true
+  endif
 -%}
-<section class="section reviews" id="reviews" aria-labelledby="rv-{{ section.id }}">
+{%- if has_reviews or section.settings.stores_link != blank -%}
+<section class="section reviews" id="reviews"{% if has_reviews %} aria-labelledby="rv-{{ section.id }}"{% endif %}>
   <div class="container">
+    {%- if has_reviews -%}
     <div class="reviews-head" data-reveal>
       {%- if rated != blank -%}{%- render 'rating', product: rated, style: 'big' -%}{%- endif -%}
       <h2 id="rv-{{ section.id }}">{{ section.settings.title }}</h2>
@@ -26,11 +34,13 @@
         </figure>
       {%- endfor -%}
     </div>
+    {%- endif -%}
     {%- if section.settings.stores_link != blank -%}
       <div class="stores-cta" data-reveal><p>{{ section.settings.stores_text | escape }}</p><a class="btn" href="{{ section.settings.stores_link }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{ section.settings.stores_label | escape }}</a></div>
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Reviews",
@@ -52,6 +62,6 @@
       { "type": "textarea", "id": "reply", "label": "Brand reply (answer negative reviews)" }
     ] }
   ],
-  "presets": [ { "name": "Reviews", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
+  "presets": [ { "name": "Reviews" } ]
 }
 {% endschema %}

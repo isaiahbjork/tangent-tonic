@@ -159,20 +159,8 @@
       "settings": {
         "title": "What buyers say"
       },
-      "blocks": {
-        "review-1": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "quote": "Bitter in the best way.",
-            "author": "Sam W.",
-            "meta": "Portland, OR · subscriber"
-          }
-        }
-      },
-      "block_order": [
-        "review-1"
-      ]
+      "blocks": {},
+      "block_order": []
     },
     "recent": {
       "type": "recently-viewed",
