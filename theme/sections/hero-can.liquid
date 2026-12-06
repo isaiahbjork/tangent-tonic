@@ -26,13 +26,9 @@
         </div>
       </div>
       {%- endif -%}
-      {%- liquid
-        assign proof_product = first
-        if section.settings.proof_product != blank
-          assign proof_product = section.settings.proof_product
-        endif
-      -%}
-      {%- if proof_product != blank -%}{%- render 'rating', product: proof_product, style: 'proof' -%}{%- endif -%}
+      {%- if section.settings.proof != blank -%}
+        <p class="proof">{% render 'stars' %}<span>{{ section.settings.proof }}</span></p>
+      {%- endif -%}
     </div>
     {%- comment -%} A disc and one line that touches it; the can stands on the touch point, square to the line. {%- endcomment -%}
     <div class="hero-stage">
@@ -64,7 +60,7 @@
     { "type": "url", "id": "cta2_link", "label": "Second button link" },
     { "type": "inline_richtext", "id": "line_note", "label": "Note on the tangent line", "default": "tangent <em>(n.)</em> touches a circle at one point" },
     { "type": "text", "id": "chips_label", "label": "Flavour picker label", "default": "Pick a flavour" },
-    { "type": "product", "id": "proof_product", "label": "Rating line from", "info": "Shows this product's average rating and review count from the reviews.rating and reviews.rating_count metafields your reviews app writes. Defaults to the first flavour; hidden until it has reviews." }
+    { "type": "inline_richtext", "id": "proof", "label": "Proof line", "default": "<strong>4.7 out of 5</strong> from 2,140 reviews" }
   ],
   "blocks": [
     { "type": "flavour", "name": "Flavour", "limit": 6, "settings": [

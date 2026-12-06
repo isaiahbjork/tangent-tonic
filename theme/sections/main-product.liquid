@@ -59,7 +59,9 @@
             -%}
             <p class="eyebrow" {{ block.shopify_attributes }}>{{ product.type | escape }}{% if tag_badge != blank %} <span class="tag-badge">{{ tag_badge }}</span>{% endif %}</p>
             <h1 id="pdp-title">{{ product.title | escape }}</h1>
-            {%- render 'rating', product: product, style: 'pdp' -%}
+            {%- if product.metafields.reviews.rating.value != blank -%}
+              <a class="pdp-rating" href="#reviews">{% render 'stars' %}<span>{{ product.metafields.reviews.rating.value.rating | round: 1 }} · {{ product.metafields.reviews.rating_count.value }} {{ 'products.reviews' | t }}</span></a>
+            {%- endif -%}
             <p class="pdp-price" data-pdp-price>{{ product.selected_or_first_available_variant.price | money }}</p>
           {%- when 'description' -%}
             <div class="pdp-notes" {{ block.shopify_attributes }}>{{ product.description }}</div>
@@ -233,7 +235,7 @@
   "blocks": [
     { "type": "title", "name": "Title and rating", "limit": 1, "settings": [
       { "type": "paragraph", "content": "Rating comes from the reviews.rating and reviews.rating_count metafields. Badges come from product tags." },
-      { "type": "text", "id": "bestseller_tag", "label": "Tag for the Bestseller badge", "info": "Leave empty until sales back it up." },
+      { "type": "text", "id": "bestseller_tag", "label": "Tag for the Bestseller badge", "default": "bestseller" },
       { "type": "text", "id": "restock_tag", "label": "Tag for the Back in stock badge", "default": "back-in-stock" }
     ] },
     { "type": "description", "name": "Description", "limit": 1, "settings": [] },

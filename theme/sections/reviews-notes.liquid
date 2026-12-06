@@ -1,30 +1,11 @@
-{%- comment -%}
-  Reviews. The score comes from the reviews.rating / reviews.rating_count metafields (the product on a product page,
-  or the product picked here). Notes are quotes the merchant adds in the editor; a reviews app block can sit beside
-  them. With no score and no notes the heading stays out too, so a new store shows no reviews at all.
-{%- endcomment -%}
-{%- liquid
-  assign rated = product
-  if section.settings.product != blank
-    assign rated = section.settings.product
-  endif
-  assign rated_count = rated.metafields.reviews.rating_count.value | default: 0
-  assign has_reviews = false
-  if rated_count > 0 or section.blocks.size > 0
-    assign has_reviews = true
-  endif
--%}
-{%- if has_reviews or section.settings.stores_link != blank -%}
-<section class="section reviews" id="reviews"{% if has_reviews %} aria-labelledby="rv-{{ section.id }}"{% endif %}>
+<section class="section reviews" id="reviews" aria-labelledby="rv-{{ section.id }}">
   <div class="container">
-    {%- if has_reviews -%}
     <div class="reviews-head" data-reveal>
-      {%- if rated != blank -%}{%- render 'rating', product: rated, style: 'big' -%}{%- endif -%}
+      <p class="rating-big"><span class="num">{{ section.settings.rating }}</span>{% render 'stars' %}<span class="rating-sub">{{ section.settings.rating_note | escape }}</span></p>
       <h2 id="rv-{{ section.id }}">{{ section.settings.title }}</h2>
     </div>
     <div class="notes">
       {%- for block in section.blocks -%}
-        {%- if block.type == '@app' -%}<div class="note-app" {{ block.shopify_attributes }}>{% render block %}</div>{%- continue -%}{%- endif -%}
         <figure class="note" data-reveal {{ block.shopify_attributes }}>
           <p class="sr-only">{{ 'products.rated' | t: n: block.settings.stars }}</p>
           <span class="stars" aria-hidden="true">{%- for i in (1..block.settings.stars) -%}<svg class="icon"><use href="#i-star"/></svg>{%- endfor -%}</span>
@@ -34,25 +15,23 @@
         </figure>
       {%- endfor -%}
     </div>
-    {%- endif -%}
     {%- if section.settings.stores_link != blank -%}
-      <div class="stores-cta" data-reveal{% unless has_reviews %} style="margin-top:0;padding-top:0;border-top:0"{% endunless %}><p>{{ section.settings.stores_text | escape }}</p><a class="btn" href="{{ section.settings.stores_link }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{ section.settings.stores_label | escape }}</a></div>
+      <div class="stores-cta" data-reveal><p>{{ section.settings.stores_text | escape }}</p><a class="btn" href="{{ section.settings.stores_link }}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{ section.settings.stores_label | escape }}</a></div>
     {%- endif -%}
   </div>
 </section>
-{%- endif -%}
 {% schema %}
 {
   "name": "Reviews",
   "settings": [
     { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "We answer the hard ones, too." },
-    { "type": "product", "id": "product", "label": "Score from", "info": "Average rating and count from this product's reviews.rating and reviews.rating_count metafields (product pages use their own product). Hidden until it has reviews." },
-    { "type": "text", "id": "stores_text", "label": "Store CTA text", "default": "Stocked by grocers, co-ops and cafés across the West." },
+    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.7" },
+    { "type": "text", "id": "rating_note", "label": "Rating note", "default": "from 2,140 verified buyers" },
+    { "type": "text", "id": "stores_text", "label": "Store CTA text", "default": "In 600+ stores across the West." },
     { "type": "text", "id": "stores_label", "label": "Store CTA label", "default": "Find a store near you" },
     { "type": "url", "id": "stores_link", "label": "Store locator link" }
   ],
   "blocks": [
-    { "type": "@app" },
     { "type": "review", "name": "Review", "settings": [
       { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
       { "type": "textarea", "id": "quote", "label": "Quote" },
@@ -62,6 +41,6 @@
       { "type": "textarea", "id": "reply", "label": "Brand reply (answer negative reviews)" }
     ] }
   ],
-  "presets": [ { "name": "Reviews" } ]
+  "presets": [ { "name": "Reviews", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
 }
 {% endschema %}

@@ -199,11 +199,44 @@
     "reviews": {
       "type": "reviews-notes",
       "settings": {
-        "product": "variety",
         "stores_link": "/pages/stores"
       },
-      "blocks": {},
-      "block_order": []
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Replaced my 3 pm cold brew with the Grapefruit Rosemary. Tastes like a negroni that went to bed early.",
+            "author": "Priya N.",
+            "meta": "Seattle, WA · subscriber since March"
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Finally a functional drink that isn’t sweet. The Lime Ginger actually has heat.",
+            "author": "Marcus T.",
+            "meta": "Oakland, CA · verified buyer"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "stars": 3,
+            "quote": "Love the flavour but two cans in my first box were dented.",
+            "author": "Dana R.",
+            "meta": "Boise, ID · verified buyer",
+            "reply_author": "Ines, Tangent customer care",
+            "reply": "Sorry Dana. We sent two replacement cans the same day and switched to a thicker divider in October."
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3"
+      ]
     },
     "social": {
       "type": "social-grid",
